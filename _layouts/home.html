@@ -2,27 +2,27 @@
 <html lang="{{ site.locale | replace: '_', '-' }}">
   {% include head-home.html %}
   <body>
-    {% include menu-toggle.html blur=".hero-title, .hero, .social-links" color_toggle=true %}
+    {% include menu-toggle.html blur=".home-card, .social-links" color_toggle=true %}
     <div class="menu-button">
       <i class="fa fa-bars" aria-hidden="true"></i>
     </div>
     <div class="mobile-menu">
       {% include nav-home.html %}
     </div>
-    <div class="hero-title">
-      <div class="brand">{{ site.title }}</div>
-    </div>
-    <div class="hero">
-      <div class="hero-inner">
+    <main class="home">
+      <div class="home-card">
         <div class="portrait">
           <img alt="Portrait of {{ site.author }}" src="{{ site.url }}/{{ site.picture }}">
         </div>
-        <div class="desktop-nav">
-          {% include nav-home.html %}
+        <div class="home-text">
+          <h1 class="brand">{{ site.title }}</h1>
+          <div class="brand-tagline">{{ site.description }} <span class="by">by {{ site.author }}</span></div>
+          <div class="desktop-nav">
+            {% include nav-home.html %}
+          </div>
         </div>
-        <div class="brand-tagline">{{ site.description }} by {{ site.author }}</div>
       </div>
-    </div>
-    {% include social-links.html %}
+      {% include social-links.html %}
+    </main>
   </body>
 </html>
