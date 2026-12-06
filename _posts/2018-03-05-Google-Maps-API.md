@@ -52,7 +52,7 @@ I personally use the translate API pretty often in this workplace. Usually it's 
 
 Now that we have our key, let's get started!
 
-Data comes from [AggData](https://www.aggdata.com/public_libraries) and displays locations for all US public libraries with variables such as: Name, address, phone number, and latitude/longditude.
+Data comes from [AggData](https://web.archive.org/web/20230208235704/https://www.aggdata.com/public_libraries) and displays locations for all US public libraries with variables such as: Name, address, phone number, and latitude/longditude.
 
 The only package we'll really need is the `plotGoogleMaps` package. This allows for the recognition of our API authentication and access to the google maps dashboard. For convenience purposes, I've also installed the tidyverse packages. 
 

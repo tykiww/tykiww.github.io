@@ -9,7 +9,7 @@ project: true
 
 At times, clustering can get subjective. Our goal is to use quantitative model evaluation to see if we're doing things correct.
 
-![](http://anthony.liekens.net/images/datamining-dogbert.png)
+![](https://web.archive.org/web/20220616004145im_/http://anthony.liekens.net/images/datamining-dogbert.png)
 
 There are so many clustering techniques, sometimes we get confused on which ones to use. If we are to be try to be mutually exclusive about our techniques, we may separate them into 3 groups: Partitional methods, heiarchial methods, and symbolic methods.
 
@@ -51,7 +51,7 @@ tc <- iris[5] # remove target cluster
 kmeans(sets,centers = k) # run algorithm for k number of clusters
 ```
 
-However, we are looking for the optimal number of clusters, so we will explore a bit. To optimize, we will calculate their F1 scores for each value of k. If you're curious about what an F1 score, precision, and recall are click [here](https://blog.exsilio.com/all/accuracy-precision-recall-f1-score-interpretation-of-performance-measures/). Unfortunately, calculating these scores are not embedded, so we will need to create our own function. If you can think of a better way, please let me know!
+However, we are looking for the optimal number of clusters, so we will explore a bit. To optimize, we will calculate their F1 scores for each value of k. If you're curious about what an F1 score, precision, and recall are click [here](https://web.archive.org/web/20221004044414/https://blog.exsilio.com/all/accuracy-precision-recall-f1-score-interpretation-of-performance-measures/). Unfortunately, calculating these scores are not embedded, so we will need to create our own function. If you can think of a better way, please let me know!
 
 ```r
 # check clusters for centers 2, 3, 4, 5, 7, 9, 11

@@ -10,16 +10,16 @@ project: true
 
 Although the formula to calculate lifetime value is simple, there are still a variety of methods to estimate each parameter associated with it.
 
-![](https://d35fo82fjcw0y8.cloudfront.net/2018/08/30131556/calculation-for-customer-lifetime-value.jpg)
+![](https://web.archive.org/web/20220903075324im_/https://d35fo82fjcw0y8.cloudfront.net/2018/08/30131556/calculation-for-customer-lifetime-value.jpg)
 
 The simplest method is to average all the calculations and dump the results. However, oftentimes this leads to poor assumptions. 
 For example, how do you know that your buyers will continue as expected? We are making no distributional assumptions that a particular customer actually perform on the 'average' grain.
 
 Enter the Pareto-Negative Binomial BTYD model. Of course, this model isn't without [flaws](https://fisher.wharton.upenn.edu/wp-content/uploads/2019/06/Thesis_Dimaano.pdf). However, this method has been widely adopted by the biz-analytics world and has become a staple for the analytically inclined in the retail (non-contractual consumer) sector.
 
-The analytical derivation behind the model up to a certain point is pretty easy. It incorporates already-known mixtures. However, when we get into mixing the pareto and negative binomial distributions, it can get more than [trivial](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.597.3165&rep=rep1&type=pdf). However, we won't be going too deep into the theory. We can assume that the kernels of the mixture can be matched and not get too caught up in semantics.
+The analytical derivation behind the model up to a certain point is pretty easy. It incorporates already-known mixtures. However, when we get into mixing the pareto and negative binomial distributions, it can get more than [trivial](https://web.archive.org/web/20200617160816/http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.597.3165&rep=rep1&type=pdf). However, we won't be going too deep into the theory. We can assume that the kernels of the mixture can be matched and not get too caught up in semantics.
 
-Now, here are some general assumptions, paraphrased/taken directly from Fader's paper [above](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.597.3165&rep=rep1&type=pdf) to keep in mind as we dive into the code. I'll omit the probability density functions and allow you to go deeper by yourself if you would like.
+Now, here are some general assumptions, paraphrased/taken directly from Fader's paper [above](https://web.archive.org/web/20200617160816/http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.597.3165&rep=rep1&type=pdf) to keep in mind as we dive into the code. I'll omit the probability density functions and allow you to go deeper by yourself if you would like.
 
 <hr>
 

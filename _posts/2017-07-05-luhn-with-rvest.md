@@ -256,7 +256,7 @@ mod10(network = "Visa")
     ## [1] "391215822812658"  # mod10(x = 14)
     ## [1] "4727059036057"    # mod10(network = "Visa")
 
-The first item is a luhn algorithm of length 14, could be any credit card number. The second element is the specified visa credit card number. Pass the second string through [here](http://www.validcreditcardnumber.com/) to confirm.
+The first item is a luhn algorithm of length 14, could be any credit card number. The second element is the specified visa credit card number. Pass the second string through [here](https://web.archive.org/web/20251118103209/https://www.validcreditcardnumber.com/) to confirm.
 
 There is definitely more information that missing besides these rules to generate a fake credit card number, but that should be enough. It seems like an effective technique to process unique identification numbers for your company or even 'fake' credit card numbers. Odds are, someone has those values, so maybe you should be careful. 
 

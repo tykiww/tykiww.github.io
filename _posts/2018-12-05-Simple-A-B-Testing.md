@@ -9,7 +9,7 @@ project: true
 
 Marketing Analytics?
 
-![](https://www.conversion-uplift.co.uk/wp-content/uploads/2014/04/Dilbert-AB-testing.png)
+![](https://web.archive.org/web/20170613232712im_/http://www.conversion-uplift.co.uk/wp-content/uploads/2014/04/Dilbert-AB-testing.png)
 
 This post today isn't huge news. It's a well used technique, probably the most common tool used amongst Web Content Marketing. A/B Testing. It's a rather simple method that compares 2 "variants" and takes a look at their performance.
 

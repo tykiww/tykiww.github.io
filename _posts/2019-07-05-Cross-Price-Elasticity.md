@@ -11,7 +11,7 @@ Calculating Cross-Price Elasticity and some tricks in R.
 
 Raise or lower the price? How much money could we actually make? How sensitive are people towards price change?
 
-![](http://econs.com.sg/wp-content/uploads/Inelastic-Demand.png)
+![](https://web.archive.org/web/20240125191644im_/http://www.econs.com.sg/wp-content/uploads/Inelastic-Demand.png)
 
 One way to figure this out is [dynamic pricing](/Dynamic-Chocolate-Pricing/). However, there are simpler methods especially when you know how to run a regression. Let's download the UCI retail dataset to see what we can discover.
 

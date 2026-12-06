@@ -11,7 +11,7 @@ project: true
 
 *What is the MONTHLY US residential energy consumption for the next 2 years?*
 
-![](http://needtoknow.nas.edu/energy/media/media_browser_uploads/images/item_1_.jpg)
+![](https://web.archive.org/web/20240524062643im_/http://needtoknow.nas.edu/energy/media/media_browser_uploads/images/item_1_.jpg)
 
 Monthly values tend to rise and fall according to season. It's just how people are! For example, winter holidays seem to bring in some the highest volume of retail revenue in a year. On the other hand, ice cream sales decrease on aggregate during this period.
 

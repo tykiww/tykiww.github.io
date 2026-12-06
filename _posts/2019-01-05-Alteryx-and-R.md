@@ -31,7 +31,7 @@ Make sure it matches with the node on the text input pane. Once you see the line
 
 ![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/alteryx/3.png)
 
-Now here comes the fun part (the R part is the fun part if you ask me). Inside our script console, we now have access to a blank R script. With it, we can basically use it to our leisure! The R module comes pre-packaged with a ton of libraries; tidyr, dplyr, ggplot2, [etc..](https://help.alteryx.com/9.5/Alteryx_Predictive_Analytics.htm) Even the outdated `zoo` package is contained in there. You're welcome to install more packages, but for the most case, you should be just fine. 
+Now here comes the fun part (the R part is the fun part if you ask me). Inside our script console, we now have access to a blank R script. With it, we can basically use it to our leisure! The R module comes pre-packaged with a ton of libraries; tidyr, dplyr, ggplot2, [etc..](https://help.alteryx.com/current/en/designer/tools/predictive-analytics.html) Even the outdated `zoo` package is contained in there. You're welcome to install more packages, but for the most case, you should be just fine. 
 
 I decided to test 3 things. 1. Its library usage 2. variable handling 3. basic coding and arithmetic capabilities. Here is my code:
 

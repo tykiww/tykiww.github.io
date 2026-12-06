@@ -11,7 +11,7 @@ We oftentimes undermine the power that non-parametric methods have in predicting
 
 Fortunately, we have the monte carlo method to give us a good gist. Monte carlo sampling is a technique that allows for estimates to follow a pattern of the law of large numbers, creating a central limit distribution. In other words, MC takes a random sample of certain events (parameter) over and over and over and over again to obtain numerical events from uncertainty. Monte Carlo sampling is very useful when determining confidence estimates from non-parametric distributions. As long as we are familiar with a 'true' proportion or a tendency of the estimate, we can create confidence estimates.
 
-![](https://thumbs.gfycat.com/InbornTerrificAvocet-size_restricted.gif)
+![](https://web.archive.org/web/20230828054053im_/https://thumbs.gfycat.com/InbornTerrificAvocet-size_restricted.gif)
 
 One type of monte carlo sampling is the bootstrap technique (this is something that briefly covered in a [random forest models](/rf-model/) post in the past). Bootstrapping is one of the most useful procedures in determining confidence interval parameter estimates and is a sampling technique with replacement (replacement means, that every time an object is sampled, it is replaced back with the same probability of independent occurrence). This is especially useful when we have known/estimated probabilities of certain outcomes and we are testing with limited amounts of data. Bootstrapping has been known to be valuable in dealing with optimization when there may be heteroscedasticity  (errors are not normally distributed) and distributional assumptions may not be met.
 

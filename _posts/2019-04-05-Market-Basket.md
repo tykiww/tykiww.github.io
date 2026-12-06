@@ -21,7 +21,7 @@ In the most simplest of senses, the apriori algorithm is a technique to determin
 
 For more information on apriori, read [this example](https://medium.com/weekly-data-science/the-intuition-behind-the-apriori-algorithm-4efe312ccc3c). It will be very useful.
 
-For bigger datasets, it may be in our favor to use a [PCY](https://medium.com/weekly-data-science/the-pcy-algorithm-and-its-friends-ecba67216190) or [SON](https://www.cs.ucy.ac.cy/courses/EPL451/lectures/lec02-assocrules.pdf) algorithm, however, our store we are dealing with only has 10 items. No need to worry.
+For bigger datasets, it may be in our favor to use a [PCY](https://medium.com/weekly-data-science/the-pcy-algorithm-and-its-friends-ecba67216190) or [SON](https://web.archive.org/web/20120619213022/http://www.cs.ucy.ac.cy:80/courses/EPL451/lectures/lec02-assocrules.pdf) algorithm, however, our store we are dealing with only has 10 items. No need to worry.
 
 
 <hr>

@@ -8,7 +8,7 @@ project: true
 ---
 
 
-![](http://toonut.com/wp-content/uploads/2012/05/72wp.jpg)
+![](https://web.archive.org/web/20250706034603im_/https://toonut.com/wp-content/uploads/2012/05/72wp.jpg)
 
 Dimension Reduction is a technique necessary to have for almost any high-dimension analysis. In short, [Principal Component Analysis](https://en.wikipedia.org/wiki/Principal_component_analysis) is a technique to reduce dimensionality (essentially variables) and make data easier to interpret. It's really easy (even if you don't have any linear algebra experience, though it definitely helps) and can improve any covariate analysis.
 
@@ -89,7 +89,7 @@ From this figure we notice that Married and Gender have the least amount of rela
 
 ### Step 2: Calculate the eigenvectors and the eigenvalues of the covariance matrix.
   
-Now we will go on to finding our eigenvectors and eigenvalues. In short, eigenvectors represent our "principal components" which determine the *direction* of the new feature subspace. Eigenvalues on the other hand determine the magnitude of each eigenvector. The code `eigen()` will take care of this. If you are curious on how to compute these values, take a look at [this resource](https://math.mit.edu/~gs/linearalgebra/ila0601.pdf).
+Now we will go on to finding our eigenvectors and eigenvalues. In short, eigenvectors represent our "principal components" which determine the *direction* of the new feature subspace. Eigenvalues on the other hand determine the magnitude of each eigenvector. The code `eigen()` will take care of this. If you are curious on how to compute these values, take a look at [this resource](https://web.archive.org/web/20220527040702/https://math.mit.edu/~gs/linearalgebra/ila0601.pdf).
 
 ```r
 (eigen(cred_cov) -> vecs)

@@ -12,8 +12,6 @@ Here's a hypothetical situation we can whip up: As an international wholesale re
 
 A bit of econometrics wouldn't hurt to try. 
 
-![](https://collectiveinnovation.com/wp-content/uploads/2016/02/Dynamic-Pricing.png)
-
 Dynamic pricing is an extremely complex subject. So much so, it hurts to wrap my head around. There are so many different approaches when it comes to optimization. We want it just right!
 
 Simply stated, dynamic pricing is a strategy businesses employ that adjusts prices based on the demand of the market.
