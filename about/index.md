@@ -1,26 +1,14 @@
 
-![Caption: Happiness](https://raw.githubusercontent.com/tykiww/Images/master/family/goblin_valley.jpg)
+![Caption: Happiness](https://raw.githubusercontent.com/tykiww/Images/master/family/goblin_valley.png)
 
-I am a __Hands-on Product & Engineering Manager__, specializing in leading teams that build __enterprise Data Science applications__ from scratch. 
+I work at the intersection of **applied research, computational science, and enterprise strategy**, translating innovations into practical systems that solve complex organizational problems.
 
-My initial background is in applying __statistics, advanced analytics and deep learning__ for __executive decision making__. 
+Currently on a mission to [**champion the nursing profession**](https://workforce-iq.com) by advancing how healthcare organizations understand, support, and invest in their nursing workforce.
 
-Curently, I have fallen in love with __building products with startups in the innovation ecosystem__. 
-I'm here as a strategic partner to ship software products that effectively create and capture value.
+I believe the next generation of healthcare innovation should be as much about the people delivering care as it is about the care itself.
 
+Beyond work, I have a longstanding interest in **political economy, moral philosophy, and the dynamics of power**: particularly the tension between economic progress, technological advancement, and collective human flourishing.
 
+Daily, I find myself navigating the contradictions among my ideals, personal choices, and the realities of the world in which we live.
 
-<p>　・<strong>Connect</strong> with me on <a href="https://www.linkedin.com/in/taiki-wada">LinkedIn</a>!</p>
-
-<p>　・<strong>Peek</strong> 👀 into a <a href="https://moji-app.com">project I'm working on</a> through the <a href="https://www.techstars.com/founder-catalyst"> Techstars Founders Catalyst</a>.</p>
-
-<p>　・<strong>Read</strong> a <a href="https://doi.org/10.1016/j.burn.2017.05.003">Publication</a>.</p>
-
-<p>　・<strong>Contact</strong> me 📧 in the portal below for any inquiries into <b>Fractional product requests</b>.</p>
-
-<p> </p>
-
-
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc2SngnqnI_c--X0yhQrerCvHW_Fel1OzOFsPIjv7-t8V73Xw/viewform?embedded=true" width="800" height="800" frameborder="0" marginheight="0" marginwidth="0">Loading...</iframe>
-
-
+However, at the end of the day, I try not to take life too seriously. I'm an avid futsal enthusiast, and one of my more unconventional ambitions is to own an indoor soccer facility someday :soccer:
