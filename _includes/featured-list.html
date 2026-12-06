@@ -1,0 +1,9 @@
+{%- comment -%} One section of the Featured page. {%- endcomment -%}
+{%- if include.items and include.items.size > 0 -%}
+<h2 class="featured-heading">{{ include.heading }}</h2>
+<ul class="featured-list">
+{%- for item in include.items %}
+  <li><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a><span class="featured-meta">{{ item.outlet }}{% if item.date %} · {{ item.date }}{% endif %}</span></li>
+{%- endfor %}
+</ul>
+{%- endif -%}

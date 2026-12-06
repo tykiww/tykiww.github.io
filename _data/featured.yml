@@ -1,0 +1,37 @@
+# Places Tyki has been featured, listed on /featured/. Newest first within
+# each section. Titles are written here (not copied from the outlet), so they
+# can stay short and leave out the surname.
+#
+#   outlet: who published it
+#   title:  short description
+#   date:   year or "Mon YYYY" (optional)
+#   url:    link to the piece
+
+articles:
+  - outlet: Georgia Tech Biomedical Engineering
+    title: Biolocity 2026–27 awardees, including a seed grant for WorkforceIQ
+    date: Jun 2026
+    url: https://bme.gatech.edu/news/biolocity-announces-2026-2027-awardees-advancing-future-cancer-care-surgery-diagnostics-and
+  - outlet: Poets&Quants
+    title: 2025 MBA To Watch
+    date: Aug 2025
+    url: https://poetsandquants.com/2025/08/22/2025-mba-to-watch-tyki-wada-emory-university-goizueta/
+  - outlet: Emory News
+    title: Techstars Emory Founder Catalyst launches its first cohort, with Moji
+    date: Apr 2025
+    url: https://news.emory.edu/stories/2025/04/techstars-emory-founder-catalyst-launches-inaugural-cohort-19-innovative-ventures
+  - outlet: Emory News
+    title: The Hatchery's 2024–25 incubator cohort, with Moji
+    date: Oct 2024
+    url: https://news.emory.edu/stories/2024/10/er_hatchery_incubator_cohort_14-10-2024/story.html
+
+videos:
+  - outlet: Goizueta Business School
+    title: Profiles in Success
+    url: https://www.youtube.com/watch?v=3YwzLHXDxNM
+
+research:
+  - outlet: Burnout Research, 5, 21–34
+    title: "Not if, but how they differ: A meta-analytic test of the nomological networks of burnout and engagement (with Goering, Shimazu, Zhou and Sakai)"
+    date: 2017
+    url: https://doi.org/10.1016/j.burn.2017.05.003
