@@ -52,7 +52,7 @@ There is more to a logistic regression (e.g. using maximum likelihood vs OLS to 
 
 ### Data Read In
 
-Data comes from my repository and can be read in [here](https://raw.githubusercontent.com/tykiww/projectpage/master/datasets/EEG/).
+Data comes from my repository and can be read in [here](https://github.com/tykiww/projectpage/tree/master/datasets/EEG).
 
 ```r
 library(tidyverse, verbose = FALSE)
