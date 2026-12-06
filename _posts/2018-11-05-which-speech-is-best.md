@@ -46,7 +46,7 @@ glimpse(ted)
     ## $ name               <chr> "Ken Robinson: Do schools kill creativity?", "Al Gore: Averting the climate crisis...
     ## ...
 
-Not bad on size. For us to figure out which explanatory variables will predict well, we will probably need to use some robust nonlinear regression. However, with this <i>p</i> of columns, we will definitely need to do some feature selection. In the past, we ran a [stepwise regresssion](https://tykiww.github.io/2017-12-05-Stepwise-CVD/). However, this time we can use a continuous method: LASSO.
+Not bad on size. For us to figure out which explanatory variables will predict well, we will probably need to use some robust nonlinear regression. However, with this <i>p</i> of columns, we will definitely need to do some feature selection. In the past, we ran a [stepwise regresssion](/Stepwise-CVD/). However, this time we can use a continuous method: LASSO.
 
 Lasso is an acronym for Least Absolute Shrinkage and Selection Operator. Mathematically, Lasso is a regularization model that penalizes the number of features in a model in order to only keep the most important features. 
 

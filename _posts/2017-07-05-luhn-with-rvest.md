@@ -60,7 +60,7 @@ Once you get to the portion that highlights the desired table (usually in betwee
 
 ![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/luhn/luhn4.png)
 
-Interesting huh? I guess we can apply this in many other situations where we are scanning and grabbing lots of information from many pages. It's also possible to search multiple volumes of values on google from rvest and compile data from multiple sources not on one page. This will be shown on a [future](https://tykiww.github.io/2018-04-05-Selenium-Scraping/) post using `rselenium`.
+Interesting huh? I guess we can apply this in many other situations where we are scanning and grabbing lots of information from many pages. It's also possible to search multiple volumes of values on google from rvest and compile data from multiple sources not on one page. This will be shown on a [future](/Selenium-Scraping/) post using `rselenium`.
 
 Now that we have that out of the way, let's use the information we need to scrape the table.
 

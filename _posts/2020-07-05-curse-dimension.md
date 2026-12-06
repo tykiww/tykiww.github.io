@@ -79,7 +79,7 @@ There are many more reasons why a higher dimensional space is not as appealing. 
 
 So, what can you do?
 
-There are a plethora of methods to tackle these problems: [Penalized regressions](https://tykiww.github.io/CV/which-speech-is-best/), [forward/backward selection](https://tykiww.github.io/2017-12-05-Stepwise-CVD/), [feature importance with random forests](https://tykiww.github.io/CV/rf-model/), [principal component analysis](https://tykiww.github.io/CV/PCA-Credit/), [autoencoders](https://github.com/tykiww/VGG16_AE), feature vectors, genetic algorithms, stochastic embeddings, variance/correlation filters, and ... The list goes on.
+There are a plethora of methods to tackle these problems: [Penalized regressions](/which-speech-is-best/), [forward/backward selection](/Stepwise-CVD/), [feature importance with random forests](/rf-model/), [principal component analysis](/PCA-Credit/), [autoencoders](https://github.com/tykiww/VGG16_AE), feature vectors, genetic algorithms, stochastic embeddings, variance/correlation filters, and ... The list goes on.
 
 The reason for why there are so many methods to solve this problem is a testament to the various types of data. You just have to test for the right fit. Now, at least with this basic understanding, we can confidently stroll into our future analytics projects.
 

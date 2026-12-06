@@ -13,7 +13,7 @@ Raise or lower the price? How much money could we actually make? How sensitive a
 
 ![](http://econs.com.sg/wp-content/uploads/Inelastic-Demand.png)
 
-One way to figure this out is [dynamic pricing](https://tykiww.github.io/2018-05-05-Dynamic-Chocolate-Pricing/). However, there are simpler methods especially when you know how to run a regression. Let's download the UCI retail dataset to see what we can discover.
+One way to figure this out is [dynamic pricing](/Dynamic-Chocolate-Pricing/). However, there are simpler methods especially when you know how to run a regression. Let's download the UCI retail dataset to see what we can discover.
 
 <hr>
 
