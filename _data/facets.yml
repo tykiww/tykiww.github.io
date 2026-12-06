@@ -23,10 +23,10 @@
   size: 3
   lead: true
 
-- name: Code
-  note: GitHub
-  url: https://github.com/tykiww
-  icon: github
+- name: AI
+  note: Hugging Face
+  url: https://huggingface.co/tykiww
+  icon: huggingface
   size: 2
 
 - name: Analytics
@@ -41,8 +41,8 @@
   icon: workforceiq
   size: 2
 
-- name: AI
-  note: Hugging Face
-  url: https://huggingface.co/tykiww
-  icon: huggingface
+- name: Code
+  note: GitHub
+  url: https://github.com/tykiww
+  icon: github
   size: 2
