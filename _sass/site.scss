@@ -8,10 +8,11 @@ body {
 }
 .hero {
   background: $main-color;
-  height: 230px;
+  height: 250px;
   width: auto;
   margin-top: 10px;
   box-shadow: 0px 0px 20px 2px rgba(71, 71, 71, 1);
+  position: relative;
   animation-name: hero-expand;
   animation-duration: 1.2s;
   animation-fill-mode:forwards;
@@ -35,12 +36,21 @@ body {
   text-shadow: rgba(0, 0, 0, .25) 2px 2px 4px;
 }
 .brand-tagline {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  text-align: center;
   font-family: $menu-font;
   font-size: 20px;
+  line-height: 24px;
   letter-spacing: .05em;
-  margin-top: 8px;
-  padding: 0 16px;
   color: $thrid-color;
+  opacity: 0;
+  animation-name: fade-in;
+  animation-delay: 1s;
+  animation-duration: 2s;
+  animation-fill-mode: forwards;
 }
 
 .hero-inner {
@@ -88,7 +98,7 @@ body {
   }
 
   100% {
-    height: 230px;
+    height: 250px;
     margin-top: 10px;
   }
 }
@@ -581,7 +591,7 @@ ul.main-menu {
 	    margin-top: 125px;
 	  }
 	  100% {
-	    height: 250px;
+	    height: 270px;
 	    margin-top: 10px;
 	  }
 	}
