@@ -15,7 +15,7 @@ Recursive partitioning is rather intuitive.
 
 That is why it has become popular. In some cases, it is favored over other heiarchial methods. The past heiarchial methods begin with individual items and keep close items within a metric. Recursive methods start with a single cluster and divide into groups that have the smallest within cluster distances.
 
-We must remember however, that partitioning and clustering algorithms are similar but different. Clustering deals with unsupervised learning, whereas partitioning needs labels in the data. You can view my last post on clustering [here](https://tykiww.github.io/future_posts/Comparing-Clustering-Methods.nb.html).
+We must remember however, that partitioning and clustering algorithms are similar but different. Clustering deals with unsupervised learning, whereas partitioning needs labels in the data. You can view my last post on clustering [here](/Comparing-Clustering-Methods/).
 
 
 <hr>
@@ -92,7 +92,7 @@ rmse <- sqrt(mean((rpart_test_pred-test.dat$acceptable)^2)) # this will give us 
 
 ```
 
-For classification, we should be looking at precision, accuracy, and F1 scores. The higher the better. However, we will not be going through too much model evaluation because this dataset is small and intuitive. Model evaluation will be necessary when moving away from recursive partitioning and into more complex decision trees. If you're interested in class-based classification metrics, take a look at the [clustering algorithms](https://tykiww.github.io/future_posts/Comparing-Clustering-Methods.nb.html) post specified at the beginning.
+For classification, we should be looking at precision, accuracy, and F1 scores. The higher the better. However, we will not be going through too much model evaluation because this dataset is small and intuitive. Model evaluation will be necessary when moving away from recursive partitioning and into more complex decision trees. If you're interested in class-based classification metrics, take a look at the [clustering algorithms](/Comparing-Clustering-Methods/) post specified at the beginning.
 
 <hr>
 
