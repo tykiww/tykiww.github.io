@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "Let's scrape Amazon with RSelenium"
-image: "https://tykiww.github.io/assets/selenium/3.png"
+image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/3.png"
 # date:   2018-04-05
 excerpt: "Scraping Amazon with RSelenium in R"
 project: true

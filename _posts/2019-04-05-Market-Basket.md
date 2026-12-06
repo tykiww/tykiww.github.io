@@ -153,7 +153,7 @@ spected <- head(a, by = "confidence",15)
 plot(spected, method = "graph",  engine = "htmlwidget")
 ```
 
-![](https://tykiww.github.io/img/assoc-mining/arvizgify.gif)
+![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/assoc-mining/arvizgify.gif)
 ![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/assoc-mining/arvizgify.gif)
 
 We can play around with the different rules and products. The most connected rule leads to bread. It makes sense as the most ubiquitous. Play around with the widget and see what you can discover. 

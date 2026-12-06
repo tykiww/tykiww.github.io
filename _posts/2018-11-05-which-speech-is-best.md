@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "Which Speech is the Best?"
-image: "https://tykiww.github.io/img/lasso/two.png"
+image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/lasso/two.png"
 # date:   2018-11-05
 excerpt: "TED talks Lasso Regression in R"
 project: true

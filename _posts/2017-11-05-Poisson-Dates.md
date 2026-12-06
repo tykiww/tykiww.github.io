@@ -26,8 +26,8 @@ library(tidyverse) # Do this instead for more packages
 The data comes from my github repository. I got the first file from the [utah avalanche center](https://utahavalanchecenter.org) and downloaded avalanches from all regions in Utah. The second, I had to order from an [airport](https://www.ncdc.noaa.gov/cdo-web/search?datasetid=GSOM). The information is sorted on a government site and allows you to extract information and send it to your email. I have the Salt Lake City international airport weather data. I decided to use `read_csv()` information form `readr` package. Not much is different for now. It's probably because the columns are already rather clean. One plus is definitely the information output you get of the `NA`s that appear. Always nice to have extra information.
 
 ```r
-ava <- read_csv("http://tykiww.github.io/assets/Poisson/reco-download.csv", col_names = T)
-cli <- read_csv("http://tykiww.github.io/assets/Poisson/1299199.csv", col_names = T)
+ava <- read_csv("https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/Poisson/reco-download.csv", col_names = T)
+cli <- read_csv("https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/Poisson/1299199.csv", col_names = T)
 ```
 
 ![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/poisson/ps2.png)
