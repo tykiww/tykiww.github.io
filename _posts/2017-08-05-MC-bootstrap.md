@@ -2,7 +2,6 @@
 layout: post
 title:  "Monte Carlo Methods: Bootstrapping"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/boot/bootfix2.png"
-# date:   2017-08-05
 excerpt: "Bootstrapping in R"
 project: true
 ---

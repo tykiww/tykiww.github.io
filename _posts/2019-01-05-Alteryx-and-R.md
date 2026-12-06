@@ -2,7 +2,6 @@
 layout: post
 title:  "Alteryx and R Integration"
 image: "http://revolution-computing.typepad.com/.a/6a010534b1db25970b01b8d26cc8ed970c-pi"
-# date:   2019-01-05
 excerpt: "Using software with R"
 project: true
 ---

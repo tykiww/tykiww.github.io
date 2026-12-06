@@ -2,7 +2,6 @@
 layout: post
 title:  "How Much Data Are you Using?"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/data_size/table_data_size.png"
-# date:   2019-09-05
 excerpt: "Calculating Data Space"
 project: true
 ---

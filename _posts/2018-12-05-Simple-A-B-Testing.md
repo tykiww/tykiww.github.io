@@ -2,7 +2,6 @@
 layout: post
 title:  "Simple Form Web A/B Testing"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/8.png"
-# date:   2018-12-05
 excerpt: "A form of Marketing Analytics in R"
 project: true
 ---

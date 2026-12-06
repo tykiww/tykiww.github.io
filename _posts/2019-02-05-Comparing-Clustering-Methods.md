@@ -2,7 +2,6 @@
 layout: post
 title:  "Comparing Clustering Techniques"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/four.png"
-# date:   2019-02-05
 excerpt: "Experimenting with  More Algorithms"
 project: true
 ---

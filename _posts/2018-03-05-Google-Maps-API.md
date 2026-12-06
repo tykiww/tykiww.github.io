@@ -2,7 +2,6 @@
 layout: post
 title:  "Let's use some Google Maps"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/1.png"
-# date:   2018-03-05
 excerpt: "Google Maps API in R"
 project: true
 ---

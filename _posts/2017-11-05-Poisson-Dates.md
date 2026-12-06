@@ -2,7 +2,6 @@
 layout: post
 title:  "Distributional Regression"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/poisson/ps5.png"
-# date:   2017-11-05
 excerpt: "Poisson Regression & Dates"
 project: true
 ---

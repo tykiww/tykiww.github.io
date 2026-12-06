@@ -2,7 +2,6 @@
 layout: post
 title:  "Optimum Pricing with Cross-Price Elasticity"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/CPE/two.png"
-# date:   2018-04-05
 excerpt: "Elastic?"
 project: true
 ---

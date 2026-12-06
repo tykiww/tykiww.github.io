@@ -2,7 +2,6 @@
 layout: post
 title:  "Dynamic Pricing: Chocolate"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/dynamic%20pricing/3.png"
-# date:   2018-05-05
 excerpt: "Dynamic Pricing Model in R"
 project: true
 ---

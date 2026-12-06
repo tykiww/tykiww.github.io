@@ -2,7 +2,6 @@
 layout: post
 title:  "Playing with Regression Predictions"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mlr_predict/one.png"
-# date:   2019-09-05
 excerpt: "Intuitive Regression"
 project: true
 ---
