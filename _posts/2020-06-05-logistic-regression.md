@@ -17,7 +17,7 @@ Now there are many ways to answer this question. We could visualize and see if t
 
 ![](http://globalgeeknews.com/wp-content/uploads/2011/09/1-to-10-Binary-Humor.png)
 
-Logistic Regression, the counterpart to OLS regression, is a powerful binary classification technique classically applied by many. Instead of looking to understand our y value on a continuous scale, we want to understand the probability of y occuring (1 for yes, 0 for no).
+Logistic Regression, the counterpart to OLS regression, is a powerful binary classification technique classically applied by many. Instead of looking to understand our y value on a continuous scale, we want to understand the probability of y occurring (1 for yes, 0 for no).
 
 In an ordinary least squares regression, the equation looks like this
 
@@ -116,7 +116,7 @@ summary(eeg_glm)
     ## 
     ## AIC: 19186
 
-I've left here some of the most important parts. Our evaluation of the p-value stays the same. However, the way we interpret our coefficient changes. All of these are given as a log odds ratio. Simply, an odds is a type of probability that compares a relative strength of one occurance over another. In other words, the number of successes per failure. A log odds is just a log taken on that odds ratio.
+I've left here some of the most important parts. Our evaluation of the p-value stays the same. However, the way we interpret our coefficient changes. All of these are given as a log odds ratio. Simply, an odds is a type of probability that compares a relative strength of one occurence over another. In other words, the number of successes per failure. A log odds is just a log taken on that odds ratio.
 
 ```r
 # Coefficient for AF3
@@ -125,7 +125,7 @@ exp(0.006453)
 
     ## [1] 1.006474
 
-Take the variable AF3 for example. If we were to exponentiate the coefficient we get the value 1.007. This means that we succeed in detecting eye movement 1.007 times for every 1 failure. Not very good. If we express this as a percentage, this should be a little above 50%.
+Exponentiating the AF3 coefficient gives an odds ratio of 1.007—meaning each one-unit increase in AF3 increases the odds of detecting eye movement by about 0.7%, holding other variables constant. Not very good. If we express this as a percentage, this should be a little above 50%.
 
 ```r
 exp(0.006453)/(1+exp(0.006453))
@@ -192,13 +192,13 @@ $$
 ln(Likelihood) = ln( \prod_{n=1}p(x)^{y_{i}}(1-p(x)^{1-y_{i}}) )
 $$
 
-The AIC is a goodness of fit measurment for a model. The lower the AIC, the better-fit the model is to the data. This is, however, a relative quality measurement so it must be used to compare against other models. 
+The AIC is a goodness of fit measurement for a model. The lower the AIC, the better-fit the model is to the data. This is, however, a relative quality measurement so it must be used to compare against other models. 
 
 #### 2 Prediction Evaluation
 
 Having binary outcomes means that there is a possibility of type 1 and type 2 errors. A Type 1 error is a false positive: predicting 1 when the actual value is 0. A Type 2 error is a false negative: predicting 0 when the actual value is 1. 
 
-When we evaluate a type 1 and type 2 error rate, we usually create a two-way table of 1's and 0's of what we predicted vs what actually happened. To do this, we just need to grab our predicted ys and tabulate them accross our actual ys.
+When we evaluate a type 1 and type 2 error rate, we usually create a two-way table of 1's and 0's of what we predicted vs what actually happened. To do this, we just need to grab our predicted ys and tabulate them across our actual ys.
 
 However, before we tabulate, we need to set a threshold for predictions. Our predicted ys are going to yield continuous probabilities between 0 and 1. Not exactly 0's and 1's. 
 
@@ -234,7 +234,8 @@ A two way table is pretty easy. Just use the `table()` function:
     ##           1 1886 3251
 
 
-There were 6371 true negatives and 3251 true positives. Alternatively, we see a Type 1 error rate of 51.6% (`3472/(3251+ 3472)`) and a type 2 error of 22.8% (`1886/(1886 + 6371)`). Would you be comfortable with such a high type 1 error? It depends. For a hospital it could be. Not being able to detect a disease when it actually exists. For our case, it is bad overall! We just want to be as accurate as possible.
+There were 6371 true negatives and 3251 true positives. 
+Alternatively, we see a Type 1 error rate of 51.6% (`3472/(3251+ 3472`) ) and a type 2 error of 22.8% (`1886/(1886 + 6371)`). Would you be comfortable with such a high type 1 error? It depends. For a hospital it could be. Not being able to detect a disease when it actually exists
 
 To calculate our accuracy, we can just take the sum of the diagonal elements and divide it by the total number of observations.
 
