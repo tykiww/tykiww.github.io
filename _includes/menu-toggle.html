@@ -9,9 +9,9 @@
 <script>
   $(function() {
     var menuOpen = false;
-    {% if include.accent %}$('.menuAc').css('color', 'rgba(52, 152, 219, 1)');{% endif %}
-    $('.menuAc').click(function() {
-      $(this).next('.menuMobil').animate({width: 'toggle'}, 350);
+    {% if include.accent %}$('.menu-button').css('color', 'rgba(52, 152, 219, 1)');{% endif %}
+    $('.menu-button').click(function() {
+      $(this).next('.mobile-menu').animate({width: 'toggle'}, 350);
       menuOpen = !menuOpen;
       $('{{ include.blur }}').css('filter', menuOpen ? 'blur(5px)' : 'blur(0px)');
       if (menuOpen) {

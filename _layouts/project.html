@@ -1,17 +1,17 @@
 ---
 layout: default
 ---
-<div class="programlar">
+<div class="cards">
   {% for post in site.posts %}
     {% if post.project %}
-      <div class="program">
-        <div class="urunResmi">
+      <div class="card">
+        <div class="card-image">
           <img src="{{ post.image }}" alt="">
         </div>
-        <div class="urunAdi">
+        <div class="card-title">
           <a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a>
         </div>
-        <div class="aciklamaUrun">
+        <div class="card-excerpt">
           {{ post.excerpt }}
         </div>
       </div>

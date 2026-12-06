@@ -1,12 +1,12 @@
 ---
 layout: default
 ---
-<div class="yazilar">
+<div class="entries">
   {% for post in site.posts %}
-    <div class="yazi">
-      <div class="ustr">
+    <div class="entry">
+      <div class="entry-header">
         <h2><a href="{{ site.url }}{{ post.url }}">{{ post.title }}</a></h2>
-        <div class="yazibilgisi">
+        <div class="entry-meta">
           {{ post.date | date: "%B %-d, %Y" }}
         </div>
       </div>

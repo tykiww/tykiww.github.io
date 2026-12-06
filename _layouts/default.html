@@ -2,25 +2,25 @@
 <html lang="{{ site.locale | replace: '_', '-' }}">
   {% include head.html %}
   <body>
-    {% include menu-toggle.html blur=".footer, .yazilar, .programlar, .ust" accent=true %}
-    <div class="menuAc">
+    {% include menu-toggle.html blur=".footer, .entries, .cards, .site-header" accent=true %}
+    <div class="menu-button">
       <i class="fa fa-bars" aria-hidden="true"></i>
     </div>
-    <div class="menuMobil">
+    <div class="mobile-menu">
       {% include nav-home.html %}
     </div>
-    <div class="ust">
-      <div class="ortalaAna">
-        <div class="baslikAna">
+    <div class="site-header">
+      <div class="container">
+        <div class="header-title">
           {{ site.title }}
         </div>
 
-        <div class="pc">
+        <div class="desktop-nav">
           {% include nav.html %}
         </div>
       </div>
     </div>
-    <div class="ortalaAna">
+    <div class="container">
       {{ content }}
     </div>
     {% include footer.html %}

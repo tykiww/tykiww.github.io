@@ -2,25 +2,25 @@
 <html lang="{{ site.locale | replace: '_', '-' }}">
   {% include head-home.html %}
   <body>
-    {% include menu-toggle.html blur=".baslik, .orta, .social-links" color_toggle=true %}
-    <div class="menuAc">
+    {% include menu-toggle.html blur=".hero-title, .hero, .social-links" color_toggle=true %}
+    <div class="menu-button">
       <i class="fa fa-bars" aria-hidden="true"></i>
     </div>
-    <div class="menuMobil">
+    <div class="mobile-menu">
       {% include nav-home.html %}
     </div>
-    <div class="baslik">
+    <div class="hero-title">
       {{ site.title }}
     </div>
-    <div class="orta">
-      <div class="ortala">
-        <div class="resim">
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="portrait">
           <img alt="{{ site.title }}" src="https://raw.githubusercontent.com/tykiww/Images/master/family/headshot.png">
         </div>
-        <div class="pc">
+        <div class="desktop-nav">
           {% include nav-home.html %}
         </div>
-        <div class="aciklamalar">
+        <div class="tagline">
           {{ site.description }}
         </div>
       </div>
