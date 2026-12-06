@@ -39,7 +39,7 @@ url <- "https://google.com/ncr"
 browse$navigate(url)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/1.png)
+![RStudio next to a Chrome window, controlled by Selenium, showing the Google homepage](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/1.png)
 
 One important aspect to note is unique ability of Selenium to act as if we are actually pointing and clicking on the information, so sites will not suspect us to be 'bots'. Even when we are automating any searches, we won't be knocked out for 'suspicious activity'. 
 
@@ -60,7 +60,7 @@ name <- "Walmart"
 wxbox$sendKeysToElement(list(name))
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/2.png)
+![The same setup with the Google search box showing autocomplete suggestions for Walmart](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/2.png)
 
 You'll notice immediately that the screen will start to type on it's own and work just like you were online (You can also see what is trending with 'Walmart' ahaha).
 
@@ -75,7 +75,7 @@ browse$findElement(using = 'css selector', value = "span input")$clickElement()
 
 I've hit the jackpot with odd search items. The Florida man jailed story says, "Florida man jailed for stealing $1.16 worth of doughnuts from Walmart, deputies say". No comment.
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/3.png)
+![The same setup showing Google search results for Walmart, including a news story about a Florida man jailed over doughnuts](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/3.png)
 
 You can also pull out specific images or text from the page. This will usually require an xpath for ease. I have already gone and grabbed it, but if you are curious how to pull out the xpath, take a look at one of my older posts.
 
@@ -95,7 +95,7 @@ item1 <- industry$getElementText()[[1]][1]
 item2 <- explanation$getElementText()[[1]][1]
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/4.png)
+![R console output showing the scraped industry, Retail company, and a description of Walmart Inc.](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/4.png)
 
 Pretty simple huh? I'll just finish by column binding the strings, then we have ourselves a mini-dataset.
 

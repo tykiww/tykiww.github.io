@@ -63,7 +63,7 @@ ggplot(raw, aes(price, quantity)) +
   ggtitle('Chocolate Demand')
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/dynamic%20pricing/1.png)
+![Scatterplot of chocolate quantity demanded against price with a downward-sloping linear fit](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/dynamic%20pricing/1.png)
 
 We can now create a demand curve function using the information we have that will help us with forecasting our historical demand. It's pretty easy from just modeling our regression equation. Since we are creating a random normal distribution of errors, we also need to make sure to set our seed.
 
@@ -129,7 +129,7 @@ ggplot(views, aes(Period, Daily.Revenue, colour = 'Historical Revenue')) +
   labs(title = '365 Day Performance', colour = '')
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/dynamic%20pricing/2.png)
+![Line chart titled 365 Day Performance, showing daily revenue, profit and cost for a year](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/dynamic%20pricing/2.png)
 
 
 We can definitely see the randomness! I don't think any company actually works like this. Some of the revenue on these days are so low. Pretty surreal situation, but anything is possible. It would have been nice to have real data as that would model the business setting. Regardless, we have a balance here.
@@ -187,7 +187,7 @@ ggplot(data = data.frame(Price = 0)) +
   scale_color_manual(name = "", values = c("True Revenue" = 2, "True Profit" = 3, "Estimated Revenue" = 4, "Estimated Profit" = 6)) 
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/dynamic%20pricing/3.png)
+![Line chart titled True curves w/o Error, with estimated and true revenue and profit curves each peaking at a price near 4](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/dynamic%20pricing/3.png)
 
 We observe: Our estimated profits for chocolates are extremely close to our historical true profits! According to the timeseries model, this next year's profits will probably be slightly higher than our past 'true profits'. In this case, we would set our prices in between 4-5 dollars for the candy bar (what an expensive piece of candy!). It seems, due to the elasticity of demand, that it is in our favor to raise the price higher than what our current profits show as our new estimates will supposedly yield higher revenue and higher profits!
 

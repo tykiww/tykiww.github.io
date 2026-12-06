@@ -20,7 +20,7 @@ library(tidyr)
 library(tidyverse) # Do this instead for more packages
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/poisson/ps1.png)
+![R console output from loading the tidyverse, listing attached packages and two function conflicts from dplyr](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/poisson/ps1.png)
 
 The data comes from my github repository. I got the first file from the [utah avalanche center](https://utahavalanchecenter.org) and downloaded avalanches from all regions in Utah. The second, I had to order from an [airport](https://www.ncdc.noaa.gov/cdo-web/search?datasetid=GSOM). The information is sorted on a government site and allows you to extract information and send it to your email. I have the Salt Lake City international airport weather data. I decided to use `read_csv()` information form `readr` package. Not much is different for now. It's probably because the columns are already rather clean. One plus is definitely the information output you get of the `NA`s that appear. Always nice to have extra information.
 
@@ -29,7 +29,7 @@ ava <- read_csv("https://raw.githubusercontent.com/tykiww/imgbucket/master/asset
 cli <- read_csv("https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/Poisson/1299199.csv", col_names = T)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/poisson/ps2.png)
+![R console output of the read_csv column specification, followed by parsing warnings](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/poisson/ps2.png)
 
 Alright, now for the dates. There was actually a lot more scrubbing that had to be done previously, but here is what I did. R doesn't automatically recognize dates pretty often, so you have to coerce it using `as.Date()`. Make sure to format it correctly with `"%m/%d/%Y"`. I also used the `substr` function to cut out the date variables. We are only looking at the year and month
 
@@ -90,9 +90,9 @@ ggplot(avalanches,aes(DT32,count)) + geom_point(col = "dark blue")
 ggplot(avalanches,aes(TMIN,count)) + geom_point(col = "dark blue")
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/poisson/ps3.png)
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/poisson/ps4.png)
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/poisson/ps5.png)
+![Scatterplot of avalanche counts against snowfall](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/poisson/ps3.png)
+![Scatterplot of avalanche counts against the number of days at or below freezing](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/poisson/ps4.png)
+![Scatterplot of avalanche counts against minimum temperature](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/poisson/ps5.png)
 
 If you look very carefully, you'll notice that the variables are not technically continuous, but discrete. You can't have .5 avalanches, neither can you have negative avalanches. Usually, we can perform a regular regression with this data and it will be fine for this case. Yet, we run into a problem when we try and assume that the errors are normally distributed. Unfortunately, the errors cannot go below 0. Therefore, we will have a non-normal error distribution. Let's take it a step further and use an already-known distribution for this data! 
 

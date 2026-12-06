@@ -52,7 +52,7 @@ legend(2007,50,c("Goals","Games"),c("Steel Blue", "Forest Green"))
 par(mfrow = c(1,2))
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/Hazard/1.png)
+![Goals and games per season for Hazard and for Lampard, in two side-by-side line charts](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/Hazard/1.png)
 
 Now, at this time the post is written, the 2019 season has not ended quite yet so Hazard's current statistics are not completely up to date. However, we see a that there seems to be a rather strong correlation between games played and goals scored on both sides. Let's now check to see if there is a statistical difference between the two. 
 
@@ -70,7 +70,7 @@ lmpard_MC <- rgamma(100000,la+sum(l_gols),lb+sum(l_apps))
 hist(lmpard_MC, col = "forest green"); hist(hazard_MC, add = TRUE, col = "steel blue");
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/Hazard/2.png)
+![Overlapping histograms of simulated goal rates per game for the two players, both centered near 0.34](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/Hazard/2.png)
 
 Hazard's distribution looks wider than Lampards, but they are neatly bound. We notice that having more data definitely does help. Now let's make the comparison, is the rising star doing better (in terms of goals) than the old dog?
 
@@ -108,7 +108,7 @@ quantile(game_sim,c(.025,.5,.975))
     ## 2.5%   50% 97.5% 
     ##    6    12    20 
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/Hazard/3.png)
+![Histogram of simulated goals for a full season, centered near 12, with a red line at the median](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/Hazard/3.png)
 
 He would most likely make around 12 goals (approximate median) give or take 7. That's quite a spread, but better than nothing! Let's take a look at how Hazard may do finishing off this season if he were to *finish off* his season given that he plays a typical season.
 
@@ -128,7 +128,7 @@ c("lower" = qs[1], "mean" = mean(game_sim), "upper" = qs[2])
     ## lower.2.5%        mean upper.97.5% 
     ##      0.000       3.129       7.000 
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/Hazard/4.png)
+![Histogram of simulated goals over the last 9 games, concentrated between 0 and 4, with a red line near 3](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/Hazard/4.png)
 
 In Hazard's last 9 games, we can expect a posterior prediction of 3 goals. Of course, we are not taking into account any cup games for chelsea nor his national or friendly appearances.
 

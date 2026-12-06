@@ -10,7 +10,7 @@ Who buys what and what with what? ... What?
 
 Association mining is a simple, yet expensive task. Being inundated in data, it isn't easy to string things together.
 
-![](http://i.imgur.com/fn3K9Sv.png)
+![Amazon product page for an aluminium baseball bat, with a balaclava highlighted under customers who also bought](http://i.imgur.com/fn3K9Sv.png)
 
 The whole goal here is to find a technique that will efficiently grab the frequencies of basket items. Let's give this a try. Fortunately, we have R. Though `MLxtend` in python is much faster in some ways, it cannot make useful infographics or parse redundant rules. 
 
@@ -79,7 +79,7 @@ itemFrequencyPlot(mba,topN = 10,type = "absolute", main = "Item Frequency (Absol
 par(mfrow = c(1,1))
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/assoc-mining/one.png)
+![Bar charts of the ten most frequently bought items in relative and absolute terms, with bread the most common](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/assoc-mining/one.png)
 
 Moving on to our model, we will use the function `apriori()` to fit our data with some parametrs. The most important ones are: 
 
@@ -152,8 +152,7 @@ spected <- head(a, by = "confidence",15)
 plot(spected, method = "graph",  engine = "htmlwidget")
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/assoc-mining/arvizgify.gif)
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/assoc-mining/arvizgify.gif)
+![Animated interactive graph of the 15 strongest association rules](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/assoc-mining/arvizgify.gif)
 
 We can play around with the different rules and products. The most connected rule leads to bread. It makes sense as the most ubiquitous. Play around with the widget and see what you can discover. 
 

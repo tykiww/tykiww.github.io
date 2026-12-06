@@ -8,7 +8,7 @@ project: true
 
 At times, clustering can get subjective. Our goal is to use quantitative model evaluation to see if we're doing things correct.
 
-![](https://web.archive.org/web/20220616004145im_/http://anthony.liekens.net/images/datamining-dogbert.png)
+![Dogbert comic in which Dogbert advises data mining to find hidden sales trends, and finds sales to left-handed squirrels](https://web.archive.org/web/20220616004145im_/http://anthony.liekens.net/images/datamining-dogbert.png)
 
 There are so many clustering techniques, sometimes we get confused on which ones to use. If we are to be try to be mutually exclusive about our techniques, we may separate them into 3 groups: Partitional methods, heiarchial methods, and symbolic methods.
 
@@ -166,7 +166,7 @@ hullplot(sets, iris.models[[2]], main = "k-means") # graphical representation of
 # fviz_cluster(iris.models[[2]], data=sets,geom='point')
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/one.png)
+![K-means clustering of the iris data into three clusters, drawn with convex hulls](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/one.png)
 
 I'm not going to show how close we were to the original dataset, however this method probably fits the best out of the 3 other algorithms.
 
@@ -185,7 +185,7 @@ rect.hclust(fit,k=3) # we see 3 or 4 clusters in this dendogram
 clusterCut <- cutree(fit, 3)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/two.png)
+![Dendrogram from hierarchical clustering with complete linkage, with three clusters outlined in red](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/two.png)
 
 Looking at the display, The optimal threshold will be around 3 or 4 clusters. This is because the clusters are tightly bound until the number of clusters get to 4. However, because there is a slight jump from 3 to 4, we can reasonably conclude 3. In principle, we would do this by computing some quality measure, but for simplicity, we can just eyeball here. This case is not too difficult.
 
@@ -197,7 +197,7 @@ ggplot(iris, aes(Petal.Length, Petal.Width, color = iris$Species)) +
   scale_color_manual(values = c('black', 'red', 'green'))
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/three.png)
+![Scatterplot of iris petal length and width colored by hierarchical cluster compared with the true species](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/three.png)
 
 It looks a bit more mixed with some heiarchial divides (mostly in virginica and versicolor), which suggest some close relationships.
 
@@ -224,7 +224,7 @@ which.max(db.fmez) # maximum F score given by epsilon of 1 to 1.6
 factoextra::fviz_cluster(dbscans[[2]], data=sets,geom='point')
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/four.png)
+![DBSCAN clustering of the iris data plotted on the first two principal components](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/four.png)
 
 Here, we notice the downfall of dbscan for simple clustering. We notice that our accuracy decreases with values past 1.6 However, even with epsilon of 1, we only get 2 clusters.
 

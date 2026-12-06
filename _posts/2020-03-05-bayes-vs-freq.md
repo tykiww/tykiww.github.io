@@ -12,7 +12,7 @@ Intuition vs. Pure Data (with a ton of assumptions..)
 
 I have posted a [few](/blog/) basic bayesian analysis techniques that are simple in terms of code. I even have a whole [analytical collection](https://github.com/tykiww/Bayesian_Analytics) if you're curious of anything past the basics. However, I have never written a detailed explanation for why a Bayesian method differs so much compared to the traditional frequentist method. It's quite simple. However, it really isn't trivial. We will be doing a shallow dig into why Bayes trumps Frequentists (not being partisan here at all..).
 
-![](https://pbs.twimg.com/media/Bwe5RcyCcAAqgtF.png)
+![Illustration for the comparison of Bayesian and frequentist statistics](https://pbs.twimg.com/media/Bwe5RcyCcAAqgtF.png)
 
 <hr>
 
@@ -82,7 +82,7 @@ qplot(x, fga, geom = 'line', xlab = "Year", ylab = "Field Goal Average")
 # Data from https://stats.nba.com/player/2544/
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/BayesvFreq/one.jpg)
+![Line chart of LeBron James's field goal average by season from 2004 to 2019, peaking near 23 in 2006](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/BayesvFreq/two.jpg)
 
 We can say prior to our estimation, that Lebron has a certain estimate right now. As we use the data and assume that his success follows a fitting distribution, we can model an unchanging estimate that fits a proper distribution.
 
@@ -235,7 +235,7 @@ legend(.65,4,c("Prior Estimate", "Posterior Estimate"), c("maroon","steel blue")
 
     ## [1] "0.304519809633879 posterior probability that the parameter is heads"
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/BayesvFreq/one.jpg)
+![Prior and posterior beta distributions, with a wide prior centered at 0.5 and a narrower posterior peaking near 0.3](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/BayesvFreq/one.jpg)
 
 Even with limited data, we are still able to inference because of our previous distributional assumptions or our bias. Maybe it is more biased than we think! Even thought I don't know where the estimate is, I can make some sort of intuition using distribution by narrowing where I am looking for. Now, the more data we have, the closer we get to our frequentist estimates. In this data-rich age, you won't go wrong using either methods when assumptions don't break. However, keep in mind that not all decisions made are done through big data! Most of the time, we are pitted against making a decision with no information at all! Bayesian techniques are most powerful when making strategic decisions with limited data .
 

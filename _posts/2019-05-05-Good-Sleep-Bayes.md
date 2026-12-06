@@ -9,7 +9,7 @@ project: true
 
 How well do you usually sleep? The average adult gets about [7-9 hours](https://www.sleepfoundation.org/excessivesleepiness/content/how-much-sleep-do-we-really-need-0) of sleep. Does that feel like enough to you? 
 
-![](http://ryandow.com/ic/comics/2009-04-15-5d77e77.jpg)
+![Two-panel comic of a man with a lot on his mind who finally goes to bed, ending with But for now, good night](http://ryandow.com/ic/comics/2009-04-15-5d77e77.jpg)
 
 Today, we will classify good and bad sleep using a beta-binomial bayesian inference. We will, step by step, work through how to update our priors and create new posterior distribution. 
 
@@ -40,7 +40,7 @@ plot(xx,prior,type="l", main="Prior Beta Distribution",xlab=expression(theta),
 abline(col = "red", v = beta_mean)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/sleep/one.png)
+![Prior beta distribution for the probability of a good night's sleep, with a red line at its mean of about 0.375](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/sleep/one.png)
 
     ## [1] 0.375042
 
@@ -95,7 +95,7 @@ abline(h = mean(sleep$Quality), col = "dark red")
 par(mfrow=c(1,1))
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/sleep/two.png)
+![Time series of hours slept and sleep quality from 2018 to 2019, each with a red line at its average](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/sleep/two.png)
 
 There seems to be a slight-regular pattern, but this may be for a different analysis. It is good to know that our data is not too out of place. We also notice that we seem to actually be sleeping above 60% quality. Our guess doesn't seem so bad.
 
@@ -149,7 +149,7 @@ c("lower" = qbeta(.025, astar, bstar), "upper" = qbeta(.975, astar, bstar))
     ##     lower     upper 
     ## 0.6312536 0.7144191
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/sleep/three.png)
+![Prior distribution in green, centered near 0.37, compared with a much narrower posterior in pink near 0.67](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/sleep/three.png)
 
 We notice here that our prior beliefs were *not* as correct as we thought they were, however, we see from the math that it had an influence on our data with some intuitive feel of how we actually slept. Here, we can say that probability that the proportion of our sleep time is within this interval (0.6312536, 0.7144191) 95% of the time.
 

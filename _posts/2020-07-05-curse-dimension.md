@@ -8,7 +8,7 @@ project: true
 
 How in the world will we rid of this awful curse? 
 
-![](https://i.pinimg.com/originals/7e/11/48/7e11489a9b66108c85b9b658bc5f0ff3.png)
+![Four-panel comic titled The Mummy's Curse, in which a mummy later cuddles up to the explorer in bed](https://i.pinimg.com/originals/7e/11/48/7e11489a9b66108c85b9b658bc5f0ff3.png)
 
 <hr>
 
@@ -35,7 +35,7 @@ plot(x, y, col = "steel blue", pch = 20,
 par(mfrow = c(1,1))
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/curse/one.png)
+![Two scatterplots: ten points along a single line, and a scatterplot of y rising exponentially with x](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/curse/one.png)
 
 As many of you already understand, this is a 1 and 2-dimensional plot where we have either an x and a y or both. With just 2 axes, figuring out locality is easy. Just point and click.
 
@@ -52,11 +52,11 @@ text3D(x, z, y,  labels = d,
 
 Now, 3 can be done pretty well. We see that x, y, and z are all collinear to each other in some way. There is some model relationship that can be explicitly be observed here.
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/curse/two.png)
+![Three-dimensional plot of z against x and y, with points colored from blue to red by z](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/curse/two.png)
 
 How about if we get into the 4th dimension. What do we do? Now we can't really visualize, simply, another orthogonal plane. We'll try another method. Some put hyperplanes or ellipses to show meaningful groups. Here we have simple text. 
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/curse/three.png)
+![The same three-dimensional plot with each point labeled by its group](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/curse/three.png)
 
 Beyond this, things get tricky. As you notice, higher dimensional objects just have much more 'volume'. Having 4 dimensions takes up more in the latent space than a simple 1 dimension x. Now, think about a 10-dimensional object! The space will be filled up and results in a phenomenon that throws intuitive distancing. Everything starts looking closer and closer together, thus conflating the "difference" between objects.
 

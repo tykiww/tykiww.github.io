@@ -9,7 +9,7 @@ project: true
 
 Although the formula to calculate lifetime value is simple, there are still a variety of methods to estimate each parameter associated with it.
 
-![](https://web.archive.org/web/20220903075324im_/https://d35fo82fjcw0y8.cloudfront.net/2018/08/30131556/calculation-for-customer-lifetime-value.jpg)
+![Diagram of the formulas: lifetime value is average value of sale times number of transactions times retention time, and customer lifetime value is lifetime value times profit margin](https://web.archive.org/web/20220903075324im_/https://d35fo82fjcw0y8.cloudfront.net/2018/08/30131556/calculation-for-customer-lifetime-value.jpg)
 
 The simplest method is to average all the calculations and dump the results. However, oftentimes this leads to poor assumptions. 
 For example, how do you know that your buyers will continue as expected? We are making no distributional assumptions that a particular customer actually perform on the 'average' grain.
@@ -235,7 +235,7 @@ par(mfrow = c(1,1))
 rm(xlim,trans_rate,churn_rate)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/projectpage/master/datasets/pareto_nbd/heter.png)
+![Gamma density curves of customers' purchase rates and churn rates, showing how much behavior varies between customers](https://raw.githubusercontent.com/tykiww/projectpage/master/datasets/pareto_nbd/heter.png)
 
 Also, if you were curious on finding the average value of transaction and churn rates, you can just divide the shape by the rate (parameter1/parameter2).
 

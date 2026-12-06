@@ -9,7 +9,7 @@ project: true
 
 At what point of revenues, monthly or annually, do you need to sell in order to cover your costs of business? Are these margins satisfying to you? Is this even feasible? 
 
-![](https://s3.amazonaws.com/lowres.cartoonstock.com/food-drink-sandwich-nutritional_diet-brown_bread-sandwich_bar-sandwich_selection-tcln3_low.jpg)
+![Cartoon of a sandwich-shop worker asking a customer, Do you want regular white bread or white bread that we've dyed brown?](https://s3.amazonaws.com/lowres.cartoonstock.com/food-drink-sandwich-nutritional_diet-brown_bread-sandwich_bar-sandwich_selection-tcln3_low.jpg)
 
 Let's imagine you want to start a small business opening up a sandwich shop in Seattle, WA. You are allured by the homely atmosphere and long to create that "second home" for all those travelling to and fro. To accomplish this plan, you decide that you need to define 3 things to see if this is even a feasible task (this is way oversimplified, but let's just leave it be for the sake of this post).
 

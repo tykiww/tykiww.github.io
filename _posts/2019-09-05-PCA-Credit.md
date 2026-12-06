@@ -7,7 +7,7 @@ project: true
 ---
 
 
-![](https://web.archive.org/web/20250706034603im_/https://toonut.com/wp-content/uploads/2012/05/72wp.jpg)
+![Comic in which a man says he has no spare change, and the beggar replies that he takes credit cards and asks him to swipe and enter his PIN](https://web.archive.org/web/20250706034603im_/https://toonut.com/wp-content/uploads/2012/05/72wp.jpg)
 
 Dimension Reduction is a technique necessary to have for almost any high-dimension analysis. In short, [Principal Component Analysis](https://en.wikipedia.org/wiki/Principal_component_analysis) is a technique to reduce dimensionality (essentially variables) and make data easier to interpret. It's really easy (even if you don't have any linear algebra experience, though it definitely helps) and can improve any covariate analysis.
 
@@ -158,7 +158,7 @@ prcomp(credits_trn) %>%
            x = 1, y = 2)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/PCA/one.png)
+![PCA plot of the first two principal components, with points colored by ethnicity and arrows for the variable loadings](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/PCA/one.png)
 
 We see that the data is difficult to compartamentalize. There are no simple clusters seen here. However, we notice that the first principal component is heavily relied on credit limit. We notice here that having 99% of the data explained in the first principal component is not necessarily ideal for interpretation. This indicates that most of our indicators are pretty bogus OR, there really is no general difference between ethnicities in terms of the original profiling covariates.
 

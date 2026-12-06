@@ -8,7 +8,7 @@ project: true
 
 Marketing Analytics?
 
-![](https://web.archive.org/web/20170613232712im_/http://www.conversion-uplift.co.uk/wp-content/uploads/2014/04/Dilbert-AB-testing.png)
+![Dilbert comic in which a designer offers to A/B test design options and is told the winner is mostly random behavior packaged as talent](https://web.archive.org/web/20170613232712im_/http://www.conversion-uplift.co.uk/wp-content/uploads/2014/04/Dilbert-AB-testing.png)
 
 This post today isn't huge news. It's a well used technique, probably the most common tool used amongst Web Content Marketing. A/B Testing. It's a rather simple method that compares 2 "variants" and takes a look at their performance.
 
@@ -30,11 +30,11 @@ library(chron)
 
 Say that we collected data on two types of website layouts. One looks like this:
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/1.png)
+![Screenshot of website layout A, the Informed Analytics landing page with the title wrapped onto two lines over a sunset photo](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/1.png)
 
 The other like this:
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/2.png)
+![Screenshot of website layout B, the same landing page with the title on one line in a different font](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/2.png)
 
 
 You see the difference? Just a slight variation, but the font change is noticeable enough. The data collected (of course, it's made up) is the frequency to which (A) the posts  were clicked from the first layout, or (B) the post click frequency by the second layout. Of course, I have no marketing agenda, but it would be nice to direct an individual towards a specific part of my site. You can download the data from [my repository]("https://raw.githubusercontent.com/tykiww/projectpage/master/datasets/WebAB/WebAB.csv").
@@ -45,7 +45,7 @@ dat <- read_csv(file = a)
 View(dat)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/3.png)
+![Table of the first rows of the raw A/B data, with group name, click indicator and time stamp columns](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/3.png)
 
 We see here our information. Our columns are labeled for the data count, layout name, a boolean for whether or not the link was clicked, when it was clicked, and a last column that randomized the clicked column just in case our data was not interesting enough (do NOT do this if you really want to test. Pretty Obvious..). We'll begin by cleaning.
 
@@ -65,7 +65,7 @@ colnames(info) <- c("groupName", "activeTouch", "dateTime")
 info # cleansed!
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/4.png)
+![Table of the cleaned data with groupName, activeTouch and dateTime columns, showing 10 of 1,000 rows](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/4.png)
 
 Here is our data. Now let's look at some of the details. 1 stands for the number of clicks, whereas the 0 stands for the frequency for which it hasn't been clicked.
 
@@ -73,7 +73,7 @@ Here is our data. Now let's look at some of the details. 1 stands for the number
 fqtb <- table(info$groupName, info$activeTouch) 
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/5.png)
+![R table of clicks by layout: A has 480 non-clicks and 20 clicks, B has 460 non-clicks and 40 clicks](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/5.png)
 
 It looks here that the B clickpath has been utilized more than A over the small period. If we were to use a quick check with confidence intervals, we will see if there is an observed significant difference. We look mostly at how much more one test beats out the other test. 
 
@@ -98,7 +98,7 @@ abconfint(A1,B1)
   
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/6.png)
+![R output of confidence intervals: 0.023 to 0.057 for A and 0.056 to 0.104 for B](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/6.png)
 
 Interestingly, their means are pretty far apart, but we notice that the confidence intervals seem to overlap. Some make the mistake and suggest no statistical significance. However, we have to be very careful before we make the immediate conclusion that the p-value is below 0.05. Let's instead go for a proportion test of equality (note here that our data is better interpreted with levels arranged conversely). 
 
@@ -107,7 +107,7 @@ prop.test(fqtb)
 ```
 
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/7.png)
+![R output of a two-sample test of proportions, with a p-value of 0.01141 and sample proportions of 0.96 and 0.92](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/7.png)
 
 We finally conclude that there is statistical significance at alpha = 0.05. It isn't that we should have checked the chi-squared prop test at the beginning, but using both the p-value and the confidence interval, we notice the difference "by its size".
 
@@ -136,7 +136,7 @@ ggplot(A, aes(dateTime, c), color = "black") + geom_line() +
   
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/8.png)
+![Cumulative A and B clicks over time, with B in red climbing faster than A in black](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/A-B/8.png)
 
 Right here, we notice immediately that B has been outperforming A at a faster rate even without looking at the significance statistics. This graphic is probably something you want to show to your web content manager as a companion to your confidence interval and p-value. Your suggestion for these changes can go a long way! Even a small 2-3% change can go a long way especially if you deal with volumes of traffic (which mine does not).
 

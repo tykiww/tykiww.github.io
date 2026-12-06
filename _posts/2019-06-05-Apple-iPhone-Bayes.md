@@ -9,7 +9,7 @@ project: true
 
 Contrary to the last post dealing with bayesian analysis, finding posterior and prior distributions are not the only things you can do with Bayesian analysis. However useful they may be, sometimes they just cannot predict future outcomes or validate your prior guesses. Here comes the prior and posterior predictive distributions.
 
-![](https://pbs.twimg.com/media/DsndeNTWoAALimp.jpg)
+![Cartoon of a woman telling a programmer, The boss wants me to create a computer algorithm that can convert hindsight into foresight](https://pbs.twimg.com/media/DsndeNTWoAALimp.jpg)
 
 Let's take a marketing example. Take a look at the data below 
 (Data below is <i>near</i> reported values, however returns are fictitious).
@@ -51,7 +51,7 @@ c("lower" = qbeta(.025, a, b), "estimate" = a/(a + b), "upper" = qbeta(.975, a, 
 c("lower" = qbeta(.025, a1, b1), "estimate" =  a1/(a1 + b1) ,"upper" = qbeta(.975, a1, b1))
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/iphone/one.png)
+![Two beta distribution curves of the return rate for the two phones, both peaking near 0.033](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/iphone/one.png)
 
 
     ##      lower   estimate      upper 

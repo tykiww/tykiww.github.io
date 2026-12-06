@@ -9,7 +9,7 @@ project: true
 
 Recently, in my world, data storage and computation has been a normal issue. Even with alloted space, I had seemingly reached across the limits set for my schema without drawing a single breath. As an analytics practitioner, this is always a concern. On the other hand, storage is cheap, really cheap; why shouldn't we buy or request more? However, it is like knowing your surroundings. Understanding the data goes further than just knowing what to calculate with limited amounts of it. Each byte counts and if you're not aware of how much every data point costs it could potentially byte you in the butt.
 
-![](https://ai.stanford.edu/~syyeung/cvweb/Pictures1/imagematrix.png)
+![Low-resolution grayscale face shown as pixel blocks, beside the grid of brightness values behind it](https://ai.stanford.edu/~syyeung/cvweb/Pictures1/imagematrix.png)
 
 <hr>
 
@@ -70,7 +70,7 @@ title("Average Byte Increase for every Row/Column Increase",line = -21, outer = 
 par(mfrow=c(1,1))
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/data_size/table_data_size.png)
+![Two line plots of average byte increase per added column and per added row, each with an early spike and then a flat plateau](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/data_size/table_data_size.png)
 
 There is some volitility with smaller data, but as p and n increase the change ends up sharply linear. For each increase in column, the average increase of bytes, holding the count of rows constant, is an average of 525. For each row increase the average is under 500. When scaling each byte. This means that we can make a regression function to estimate how much data a particular table will use.
 
@@ -93,7 +93,7 @@ Not bad of an estimate compared to our original 92,608 output.
 
 Images are a lot more straightforward. Take a particular shot of this car for example (640 x 478 x 3)
 
-![](https://lh3.googleusercontent.com/proxy/aHkysmAgjn4sneogc8-RZB2yWNLHs-juhq7dQGdgiCY1qJjndGDTdgvztPWU8Wgx1BTSjLPYRKEOMWcsQgA1KXmx8iiMZZsTpjueD5ZZAh8MWVusFSs)
+![Photo of a car, 640 by 478 pixels](https://lh3.googleusercontent.com/proxy/aHkysmAgjn4sneogc8-RZB2yWNLHs-juhq7dQGdgiCY1qJjndGDTdgvztPWU8Wgx1BTSjLPYRKEOMWcsQgA1KXmx8iiMZZsTpjueD5ZZAh8MWVusFSs)
 
 This means that our image is has a total of `640*478 = 305920` pixels. Luckily for us, pixels scale by a factor of 3 (rgb). So our total byte count is `640*478*3 = 917760` (almost as many bytes as that table above). If you have more images with a shape of (1000 x 640 x 478 x 3) you've already got 1 gigabyte of images.
 
