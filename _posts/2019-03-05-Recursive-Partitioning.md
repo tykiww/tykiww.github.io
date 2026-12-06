@@ -96,4 +96,4 @@ For classification, we should be looking at precision, accuracy, and F1 scores. 
 
 <hr>
 
-If you are interested, some other "tree"-based algorithms ( [random forest](/rf-model/) and [phylogenetic trees](https://tykiww.github.io/2017-05-05-phylogenetic-trees/)) they are all in the [archive](/blog/).
+If you are interested, some other "tree"-based algorithms ( [random forest](/rf-model/) and phylogenetic trees) they are all in the [archive](/blog/).

@@ -101,7 +101,7 @@ Now let's make some posterior inferences from the information we have now.
 2. With this new information, how much better is one iphone doing in comparison to the other?
 3. What is the new posterior predictive probability given a new sales forecast?
 
-Again, we may answer the first questions as such (if you are at all puzzled at how this is done, take a look at [this post](https://tykiww.github.io/2019-05-05-Good-Sleep-Bayes/)):
+Again, we may answer the first questions as such (if you are at all puzzled at how this is done, take a look at this post):
 
 ```r
 # Creating posterior distribution
