@@ -13,7 +13,6 @@
   var core = stage.querySelector('.hub-core');
   var facets = Array.prototype.slice.call(stage.querySelectorAll('.facet'));
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var GOLDEN = Math.PI * (3 - Math.sqrt(5)); // ~137.5 degrees
   var GAP = 22;   // least space between two circles
   var SPOKE = 60; // least visible spoke between the portrait and a circle
 
@@ -34,22 +33,32 @@
     var coreR = core.offsetWidth / 2 + 8;
     var rand = seeded(20190505);
     var nodes = facets.map(function (li, i) {
-      var r = li.offsetWidth / 2;
+      // the lead facet's outer ring reaches 7px past its disc
+      var r = li.offsetWidth / 2 + (li.classList.contains('facet--lead') ? 7 : 0);
       return { li: li, r: r, i: i };
     });
     var maxR = nodes.reduce(function (m, n) { return Math.max(m, n.r); }, 0);
     var rx = Math.min(Math.max(w / 2 - maxR - 8, coreR + maxR), 620);
     var ry = Math.min(Math.max(h / 2 - maxR - 8, coreR + maxR), 360);
-    // first facet sits up and to the left, so the first and fifth (which the
-    // golden angle puts nearly opposite) cross on a diagonal, not a vertical;
-    // tall screens turn the spiral a quarter
-    var start = h > w ? -2.36 + Math.PI / 2 : -2.36;
+    // evenly spaced around the portrait, nudged by up to ~14 degrees and set
+    // at uneven distances so it reads as scattered; the first facet sits just
+    // above the right on wide screens and at the top on tall ones
+    var tall = h > w;
+    var step = Math.PI * 2 / nodes.length;
+    var start = tall ? -Math.PI / 2 : -0.35;
 
     nodes.forEach(function (n) {
-      var a = start + n.i * GOLDEN;
+      var a = start + n.i * step + (rand() - 0.5) * 0.5;
       var t = 0.6 + 0.4 * rand();
+      var sin = Math.sin(a);
+      // a narrow screen has no room beside the portrait, so push circles up
+      // and down into the free space above and below it
+      if (tall) {
+        sin = (sin < 0 ? -1 : 1) * Math.sqrt(Math.abs(sin));
+        t = 0.8 + 0.2 * t;
+      }
       n.x = Math.cos(a) * rx * t;
-      n.y = Math.sin(a) * ry * t;
+      n.y = sin * ry * t;
     });
 
     // Relax: push apart anything overlapping, keep clear of the portrait,
@@ -155,6 +164,7 @@
   }
 
   function wire() {
+    core.addEventListener('click', burst);
     facets.forEach(function (li) {
       var a = li.querySelector('a');
       a.addEventListener('click', burst);

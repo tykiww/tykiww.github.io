@@ -51,8 +51,7 @@ rather than the headline.
 - No analytics currently (Google Analytics was removed on purpose).
 - New posts "in my lane" are planned; until then the 2017-2020 posts are the
   body of writing.
-- Undecided: newsletter, custom domain, how future facets (for example
-  WorkforceIQ) are organized.
+- Undecided: newsletter, custom domain, how future facets are organized.
 
 ## Brand Commitments
 
@@ -63,9 +62,12 @@ rather than the headline.
 - Binding: the home page is a hub and spoke of facets: circles that fly out
   from the portrait, each on its own spoke, scattered so related things are
   not clumped together. No categories and no group labels.
-- Binding: show only facets that have something behind them. Today: Bio,
-  Career (LinkedIn), Analytics, Code (GitHub), AI (Hugging Face). A new facet
-  is one more entry in `_data/facets.yml`.
+- Binding: show only facets that have something behind them. Today: Career
+  (LinkedIn), Code (GitHub), Analytics, WorkforceIQ (workforce-iq.com), AI
+  (Hugging Face). The portrait at the centre is the Bio link. A new facet is
+  one more entry in `_data/facets.yml`.
+- Each facet carries a relevant icon: brand marks for outside profiles,
+  simple line icons otherwise.
 - Binding interaction: circles expand from the middle outward on load, jump on
   hover, and on click the circle grows to fill the screen before going to its
   destination.

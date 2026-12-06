@@ -9,14 +9,18 @@
       </header>
       <div class="hub-stage" data-hub>
         <svg class="hub-lines" aria-hidden="true" focusable="false"></svg>
-        <div class="hub-core">
-          <img alt="Portrait of {{ site.author }}" src="{{ site.url }}/{{ site.picture }}" width="170" height="170">
-        </div>
+        <a class="hub-core" href="{{ site.url }}/about/">
+          <span class="hub-core-face">
+            <span class="hub-core-disc"><img alt="" src="{{ site.url }}/{{ site.picture }}" width="170" height="170"></span>
+            <span class="hub-core-tag">Bio<span class="visually-hidden">: about {{ site.author }}</span></span>
+          </span>
+        </a>
         <ul class="hub-facets">
           {% for facet in site.data.facets %}
           {% assign scheme = facet.url | slice: 0, 4 %}
-          <li class="facet facet--s{{ facet.size | default: 2 }}{% if facet.lead %} facet--lead{% endif %}" style="--i: {{ forloop.index0 }}">
+          <li class="facet facet--s{{ facet.size | default: 2 }}{% if facet.lead %} facet--lead{% endif %}" style="--i: {{ forloop.index0 }}; --chars: {{ facet.name | size }}">
             {% if scheme == 'http' %}<a href="{{ facet.url }}" target="_blank" rel="noopener">{% else %}<a href="{{ site.url }}{{ facet.url }}">{% endif %}<span class="facet-disc">
+              {% include facet-icon.html icon=facet.icon %}
               <span class="facet-name">{{ facet.name }}</span>
               <span class="facet-note">{% if facet.posts %}{{ site.posts.size }} posts{% else %}{{ facet.note }}{% endif %}{% if scheme == 'http' %}<svg class="facet-out" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">, opens in a new tab</span>{% endif %}</span>
             </span></a>

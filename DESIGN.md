@@ -50,6 +50,11 @@ components:
     backgroundColor: "{colors.cloud-disc}"
     rounded: "{rounded.full}"
     size: "clamp(124px, 19vh, 170px)"
+  hub-portrait-tag:
+    backgroundColor: "{colors.maroon-wall}"
+    textColor: "{colors.blush}"
+    rounded: "{rounded.full}"
+    padding: "4px 14px 5px"
   facet:
     backgroundColor: "{colors.cloud-disc}"
     textColor: "{colors.ink}"
@@ -79,17 +84,18 @@ components:
 
 **Creative North Star: "A Person, Not a Menu"**
 
-Tyki sits at the centre of a flat maroon wall, and every facet of Tyki's life hangs off that portrait on its own spoke. The facets are pale circles scattered evenly around the centre, so nothing clumps and nothing is ranked or grouped by category. The system refuses the portfolio pattern of a header over a card grid. Navigation is a constellation around a person.
+Tyki sits at the centre of a flat maroon wall, and every facet of Tyki's life hangs off that portrait on its own spoke. The portrait itself is the way into the Bio. The facets are pale circles scattered evenly around the centre, so nothing clumps and nothing is ranked or grouped by category. The system refuses the portfolio pattern of a header over a card grid. Navigation is a constellation around a person.
 
 The world is spare: one ground colour, one disc colour, one typeface in two weights, hairline spokes and faint dotted orbit rings that mean nothing beyond "orbit". Depth comes only from rings around circles. Motion is deliberate and episodic. It happens at arrival (the facets fly out from the portrait), on intent (a disc hops on hover or focus) and on departure (the clicked circle grows to fill the screen). Nothing moves while the visitor is just looking.
 
-The system is built to grow. A new facet is one entry in `_data/facets.yml`. The scatter places it on the spiral without moving the others much, and the system needs no new layout, label or category to take it.
+The system is built to grow. A new facet is one entry in `_data/facets.yml`. The scatter makes room for it around the portrait, and the system needs no new layout, label or category to take it.
 
 **Key Characteristics:**
 - Flat maroon wall (the binding brand ground), pale circular facets, near-black names.
 - One grotesk (Hanken Grotesk 500/600). No serif, slab or script display type.
 - Circles only: every interactive and identity shape is a perfect circle.
-- Hub and spoke: a portrait core, spokes to each facet, golden-angle scatter that looks the same on every visit.
+- Hub and spoke: the portrait (the Bio link) at the core, spokes to each facet, an evenly spaced, seeded scatter that looks the same on every visit.
+- One monochrome icon per facet, in Near-Black Ink: brand marks for the outside profiles, simple line drawings for the rest.
 - Episodic motion (entrance, hop, burst) and no ambient motion. Reduced motion removes all of it.
 - Works without JavaScript: the facets fall back to a plain centred row of circles under the portrait.
 
@@ -105,7 +111,7 @@ A single warm maroon ground carries pale circles and blush-toned type. The palet
 - **Near-Black Ink** (#1d1a1a): facet names on Cloud Disc (about 14.8:1).
 - **Blush** (#f4e9e6): type set straight on the wall: the site title, and the keyboard focus outline (about 6.7:1 on the wall). The spokes and rings are Blush at reduced opacity: spokes at 50% (rgba(244, 233, 230, .5)), brightening to 95% when their facet is hovered or focused; orbit rings at 17% (rgba(244, 233, 230, .17)).
 - **Soft Blush** (#e8d3cf): secondary type on the wall, the tagline (about 5.6:1).
-- **Warm Ash** (#5b5350): the small note line inside a disc ("LinkedIn", "Who I am", the post count), and the outbound arrow, which inherits it.
+- **Warm Ash** (#5b5350): the small note line inside a disc ("LinkedIn", "Healthcare", the post count), and the outbound arrow, which inherits it.
 
 ### Named Rules
 **The One Wall Rule.** The ground is Maroon Wall, flat, everywhere on the hub. Content sits on Cloud Disc circles or directly on the wall in Blush. There is no third surface.
@@ -123,7 +129,7 @@ A single warm maroon ground carries pale circles and blush-toned type. The palet
 ### Hierarchy
 - **Display** (600, clamp(40px, 4.6vw, 64px), line-height 1, -0.02em): the site title "Extra Storage", top left (centred at 700px and below).
 - **Body** (500, clamp(17px, 1.6vw, 23px)): the tagline under the title, "Tyki W. · Software Product & Data Science", in Soft Blush.
-- **Title** (600, 0.165 × disc diameter, line-height 1.05, -0.01em): the facet name inside each circle. It scales with the disc, so it runs from about 18px on a small disc to about 26px on a large one.
+- **Title** (600, 0.165 × disc diameter, line-height 1.05, -0.01em, no wrap): the facet name inside each circle. It scales with the disc, so it runs from about 18px on a small disc to about 26px on a large one, and a long name shrinks further to fit (`min()` against the disc width divided by 0.6 × its character count).
 - **Label** (500, 0.1 × disc diameter with an 11px floor, no wrap): the note line under a facet name, in Warm Ash, with the 11px outbound arrow on external facets.
 
 ### Named Rules
@@ -136,15 +142,16 @@ A single warm maroon ground carries pale circles and blush-toned type. The palet
 The hub fills at least one viewport (100svh) as a two-row grid. The identity block (title and tagline) sits on top. The stage takes the rest, with page padding of clamp(24px, 4vw, 56px) top and bottom and clamp(20px, 5vw, 72px) at the sides.
 
 **With JavaScript** the stage becomes a field. The portrait is pinned at the centre and the facets are absolutely positioned around it by `hub.js`:
-- **Golden-angle spiral.** Facet *i* starts at an angle of -2.36 rad + *i* × 137.5°. On tall screens (height greater than width) the spiral turns a quarter. The first facet sits up and to the left, so the first and fifth facets cross on a diagonal.
-- **Seeded jitter.** Each radius is scaled by 0.6 to 1.0 from a fixed-seed generator, so the scatter looks organic but is identical on every visit.
+- **Even spacing.** Facet *i* of *n* sits at an angle of start + *i* × 360°/*n*, nudged by up to about 14° either way. The start is -0.35 rad on wide screens (the first facet just above the right) and straight up on tall ones.
+- **Seeded jitter.** The nudge and each radius (0.6 to 1.0 of the reach) come from a fixed-seed generator, so the scatter looks organic but is identical on every visit.
+- **Tall screens.** A narrow screen has no room beside the portrait, so the vertical position is pushed outward (the square root of the sine) and radii stay between 0.8 and 1.0. Circles fill the space above and below the portrait instead of crowding its sides.
 - **Elliptical reach.** The radii follow the stage's aspect ratio, capped at 620px horizontally and 360px vertically.
-- **Relaxation.** 120 passes push circles apart until at least 22px of gap separates any two discs, keep at least 60px of visible spoke between the portrait ring and each disc, and clamp every disc inside the stage.
-- **Order is placement only.** YAML order decides spiral position and nothing else. There are no categories, groups or labels, and adding a facet appends one more point on the spiral.
+- **Relaxation.** 120 passes push circles apart until at least 22px of gap separates any two discs, keep at least 60px of visible spoke between the portrait ring and each disc, and clamp every disc (the lead facet's outer ring included) inside the stage.
+- **Order is neighbourhood.** YAML order is the order around the portrait, so neighbours in the list sit side by side. Keep related facets apart in the list (Code and AI are not adjacent). There are no categories, groups or labels.
 
-**Without JavaScript** the stage is a centred column: the portrait, then a wrapping, centred row of circles with a 20px gap, and 36px between portrait and row.
+**Without JavaScript** the stage is a centred column: the portrait with its Bio tag, then a wrapping, centred row of circles with a 20px gap, and 36px between portrait and row.
 
-**Sizes.** Portrait clamp(124px, 19vh, 170px). Facets come in three sizes: small clamp(96px, 12.4vh, 112px), medium clamp(110px, 14.6vh, 132px) (the default) and large clamp(128px, 17.5vh, 158px). At 700px and below the sizes are fixed: portrait 124px, facets 92 / 106 / 122px, the stage grows to a 560px minimum height (380px above), and the identity block centres. Everything must fit in one viewport at 1280 to 1600px wide and at 390px.
+**Sizes.** Portrait clamp(124px, 19vh, 170px). Facets come in three sizes: small clamp(96px, 12.4vh, 112px), medium clamp(110px, 14.6vh, 132px) (the default) and large clamp(128px, 17.5vh, 158px). At 700px and below the sizes are fixed: portrait 124px, facets 92 / 106 / 122px, the stage grows to a 560px minimum height (380px above), and the identity block centres. On phones the stage sits 12px below the tagline. Everything must fit in one viewport from 1024 × 573 to 1920 wide, and on phones from 375 × 667.
 
 ## Elevation & Depth
 
@@ -161,18 +168,22 @@ The world is flat. There are no drop shadows, no blur and no gradients. The only
 
 ## Shapes
 
-Everything that matters is a perfect circle (50% radius): the portrait, every facet disc, its hit area, the focus outline's silhouette, the burst, and the orbit rings drawn in SVG. Spokes are straight 2px lines with round caps, running from the portrait's centre to each facet's centre. Orbit rings are 1.5px dotted circles (dash 2, gap 8) at 42%, 72% and 102% of the field's reach. There are no rectangles, cards or corner radii in the hub.
+Everything that matters is a perfect circle (50% radius): the portrait, every facet disc, its hit area, the focus outline's silhouette, the burst, and the orbit rings drawn in SVG. Spokes are straight 2px lines with round caps, running from the portrait's centre to each facet's centre. Orbit rings are 1.5px dotted circles (dash 2, gap 8) at 42%, 72% and 102% of the field's reach. There are no rectangles, cards or corner radii in the hub. The one non-circle is the portrait's Bio tag, a fully rounded pill.
 
 ## Components
 
 ### Portrait Hub
-The person at the centre.
+The person at the centre, and the link to the Bio (`/about/`).
 - **Shape:** circle, clamp(124px, 19vh, 170px), image cropped to cover, on Cloud Disc with the 8px portrait ring.
+- **Bio tag:** a pill on the bottom of the ring reading "Bio": Maroon Wall fill, a 2px Cloud Disc ring, Blush 600 at 15px. It pairs the wall and disc colours the way the lead ring does. The link's accessible name is "Bio: about Tyki W."; the image itself has empty alt text.
+- **Behaviour:** it is the first tab stop. It hops on hover or focus like a facet (the face moves, the link stays still) and bursts on click like an internal facet. Focus outline offset 16px, to clear the ring.
 - **Entrance:** scales up from 0.6 and fades in (0.7s on the overshoot spring, 0.4s fade). It arrives first.
 
 ### Facet
-A pale circle that is the whole navigation item: a name and a short note, centred.
-- **Shape and fill:** circle in Cloud Disc, 10px inner padding, name and note stacked with a 5px gap.
+A pale circle that is the whole navigation item: an icon, a name and a short note, centred.
+- **Shape and fill:** circle in Cloud Disc, 10px inner padding, icon, name and note stacked with a 4px gap.
+- **Icon:** one monochrome icon in Near-Black Ink at 0.19 × disc diameter, chosen by `icon:` in YAML and drawn in `_includes/facet-icon.html`. Outside profiles use their brand marks (LinkedIn, GitHub, Hugging Face, from Simple Icons). Facets with no brand use a simple 2px line drawing (Analytics: a line chart; WorkforceIQ: a pulse line).
+- **Name:** never wraps. A long name shrinks to fit its circle (`--chars`, the name's length, is set per facet).
 - **Sizes:** small, medium (default) or large, set by `size: 1 | 2 | 3` in YAML.
 - **Note:** a short phrase, or the live post count (`posts: true`). External destinations (any `https://` URL) open in a new tab (`target="_blank"`, `rel="noopener"`) and add an 11px outbound arrow and a visually hidden ", opens in a new tab".
 - **Hit area vs. disc:** the link is the still, circular hit area. The disc inside it is what moves, so a pointer near the edge never loses hover mid-hop.
@@ -202,11 +213,12 @@ A click becomes a transition. On a plain left click the clicked facet's circle i
 
 ### Do:
 - **Do** keep the ground flat Maroon Wall (#873734) on every hub surface.
-- **Do** add a facet as one entry in `_data/facets.yml` (name, note or `posts`, url, size 1/2/3). Let the golden-angle scatter place it.
-- **Do** keep the scatter deterministic: fixed seed, golden-angle spiral starting at -2.36 rad, at least 22px between circles and at least 60px of visible spoke.
+- **Do** add a facet as one entry in `_data/facets.yml` (name, note or `posts`, url, icon, size 1/2/3), placed in the list away from related facets. Let the scatter place it.
+- **Do** keep the scatter deterministic: fixed seed, even spacing with a small nudge, at least 22px between circles and at least 60px of visible spoke.
 - **Do** give exactly one facet `lead: true` (today, Career) and the second ring with it.
 - **Do** put movement on the inner disc and keep the link's circular hit area still.
 - **Do** keep the no-JS fallback working: the portrait over a plain centred row of circles.
+- **Do** keep the portrait as the Bio link, with its tag, so the Bio needs no circle of its own.
 - **Do** honour reduced motion by removing the entrance, hop and burst entirely.
 
 ### Don't:
@@ -214,10 +226,10 @@ A click becomes a transition. On a plain left click the clicked facet's circle i
 - **Don't** show a facet that has nothing behind it.
 - **Don't** introduce a second typeface or any serif, slab, script or curvy display type.
 - **Don't** use offset or blurred shadows, gradients or textures. Depth is the zero-blur ring only.
-- **Don't** use icons other than the small outbound arrow on external facets.
+- **Don't** use colour or filled tiles behind icons. One monochrome icon per facet, plus the small outbound arrow on external facets, and nothing else.
 - **Don't** add ambient or looping motion. The only movement is the entrance, the hover/focus hop and the click burst.
 - **Don't** apply the overshoot spring outside the entrance.
 - **Don't** give more than one facet the lead ring.
-- **Don't** introduce rectangles, cards or corner radii into the hub. Every shape is a circle.
+- **Don't** introduce rectangles, cards or corner radii into the hub. Every shape is a circle, apart from the portrait's Bio pill.
 
 <!-- Known drift (not part of this system): inner pages (Bio, Analytics, All Posts, posts) still use the legacy look from `_sass/site.scss` and `_sass/variables.scss`: Roboto Slab and Alegreya Sans SC titles with soft text-shadows, PT Serif/PT Mono body. `_sass/variables.scss` @imports Bree Serif and Alegreya Sans SC from Google Fonts on every page, the hub included, although the hub uses neither. The click burst lands on those legacy pages. Bring them into this world in a later pass; do not copy them as precedent. -->
