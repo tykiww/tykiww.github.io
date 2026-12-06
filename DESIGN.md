@@ -174,7 +174,7 @@ The person at the centre.
 A pale circle that is the whole navigation item: a name and a short note, centred.
 - **Shape and fill:** circle in Cloud Disc, 10px inner padding, name and note stacked with a 5px gap.
 - **Sizes:** small, medium (default) or large, set by `size: 1 | 2 | 3` in YAML.
-- **Note:** a short phrase, or the live post count (`posts: true`). External destinations (any `https://` URL) add an 11px outbound arrow and a visually hidden ", external site".
+- **Note:** a short phrase, or the live post count (`posts: true`). External destinations (any `https://` URL) open in a new tab (`target="_blank"`, `rel="noopener"`) and add an 11px outbound arrow and a visually hidden ", opens in a new tab".
 - **Hit area vs. disc:** the link is the still, circular hit area. The disc inside it is what moves, so a pointer near the edge never loses hover mid-hop.
 - **Hover / focus (scattered hub only):** the disc hops (0.5s: up 14px, down past rest by 2px, settle) and its spoke brightens from 50% to 95% Blush. Sibling discs dim to 82% opacity while one is hovered.
 - **Focus-visible:** a 3px Blush outline, offset 5px (11px on the lead facet, to clear its ring).
@@ -189,7 +189,7 @@ Thin SVG linework drawn by `hub.js` behind the circles.
 Facets expand from the middle outward. Each facet starts at the centre at 25% scale and transparent, then flies to its spiral position at full scale over 0.95s on the **overshoot spring** (cubic-bezier(.34, 1.45, .5, 1)), staggered 90ms per facet after a 280ms lead-in. The overshoot is the "jump" Tyki asked for. It belongs to the entrance (portrait and facets) only.
 
 ### Burst (signature)
-A click becomes a transition. On a plain left click the clicked facet's circle is cloned as a fixed Cloud Disc circle, which grows until it covers the furthest viewport corner (560ms, cubic-bezier(.7, 0, .25, 1)), then the browser navigates. Modified clicks (cmd, ctrl, shift, alt or middle button) skip it. A 900ms timeout navigates if the animation never reports back, and a page restored from the back/forward cache removes any leftover burst.
+A click becomes a transition. On a plain left click the clicked facet's circle is cloned as a fixed Cloud Disc circle, which grows until it covers the furthest viewport corner (560ms, cubic-bezier(.7, 0, .25, 1)), then the browser navigates. Only internal links burst: external facets open in a new tab at once and the home page stays as it was. Modified clicks (cmd, ctrl, shift, alt or middle button) skip it too. A 900ms timeout navigates if the animation never reports back, and a page restored from the back/forward cache removes any leftover burst.
 
 ### Motion Rules
 **The Overshoot-Is-For-Arrival Rule.** The spring easing cubic-bezier(.34, 1.45, .5, 1) is reserved for the entrance. Hops and spoke draws use the ease-out cubic-bezier(.16, 1, .3, 1), and the burst uses cubic-bezier(.7, 0, .25, 1). Do not spread the overshoot to other transitions.

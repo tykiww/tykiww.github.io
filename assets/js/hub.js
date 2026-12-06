@@ -118,9 +118,11 @@
     });
   }
 
-  // Grow the clicked circle until it covers the screen, then go.
+  // Grow the clicked circle until it covers the screen, then go. Links that
+  // open in a new tab skip it and open straight away: the home page stays put.
   function burst(event) {
     var a = event.currentTarget;
+    if (a.target === '_blank') return;
     if (event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (reduceMotion.matches || !Element.prototype.animate) return;
