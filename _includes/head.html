@@ -2,6 +2,7 @@
     <meta charset="UTF-8">
     <title>{% if page.title %}{{ page.title }} &#8211; {% endif %}{{ site.title }}</title>
     {% if page.excerpt %}<meta name="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% else %}<meta name="description" content="{{ site.description }}">{% endif %}
+    <meta name="author" content="{{ site.author }}">
     <link rel="canonical" href="{{ site.url }}{{ page.url }}">
     {% include open-graph.html %}
     {% if site.google.verify %}

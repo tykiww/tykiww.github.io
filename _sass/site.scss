@@ -18,17 +18,33 @@ body {
 }
 
 .hero-title {
-  font-size: 60px;
   text-align: center;
-  font-family: Arial, Helvetica;
-  text-shadow: 1px 1px 5px #000;
-  color: #FFF;
-  margin-top: $top-margin;
-	opacity: 0;
+  margin-top: $top-margin - 30px;
+  opacity: 0;
   animation-name: fade-in;
-	animation-delay: 1.2s;
+  animation-delay: 1.2s;
   animation-duration: 2s;
-	animation-fill-mode: forwards;
+  animation-fill-mode: forwards;
+}
+.brand {
+  font-family: $title-font;
+  font-size: 46px;
+  line-height: 1.15;
+  color: $main-color;
+  text-shadow: rgba(0, 0, 0, .25) 2px 2px 4px;
+}
+.brand-tagline {
+  font-family: $menu-font;
+  font-size: 20px;
+  letter-spacing: .05em;
+  margin-top: 6px;
+  color: rgba(255, 255, 255, .9);
+}
+.brand-by {
+  font-family: $main-font;
+  font-size: 13px;
+  margin-top: 4px;
+  color: rgba(255, 255, 255, .65);
 }
 
 .hero-inner {
@@ -58,19 +74,6 @@ body {
 }
 
 
-.tagline {
-  font-family: $title-font;
-  margin-left: 50;
-  float: left;
-  font-size: 20px;
-  margin-top: 25px;
-  color: $thrid-color;
-	opacity: 0;
-	animation-delay: 1s;
-  animation-name: fade-in;
-	animation-duration: 2s;
-	animation-fill-mode: forwards;
-}
 
 @keyframes fade-in {
   0% {
@@ -135,14 +138,22 @@ body {
 }
 
 .header-title {
-  font-size: 50px;
+  font-size: 36px;
+  line-height: 70px;
   color: $background-color;
   text-shadow: rgba(255, 255, 255, .2) 3px 2px 3px;
   float: left;
   font-family: $title-font;
+  text-decoration: none;
+  transition: color .5s;
   animation-name: fade-in;
   animation-duration: 1.2s;
   animation-fill-mode: forwards;
+
+  &:hover {
+    color: $thrid-color;
+    text-decoration: none;
+  }
 }
 
 .container {
@@ -456,6 +467,10 @@ ul.main-menu {
 	display: none;
 }
 @media (max-width: 1000px) {
+	.header-title {
+		font-size: 32px;
+		padding-left: 16px;
+	}
 	.menu-button{
 		font-size: 28px;
 	  float: left;
@@ -539,13 +554,6 @@ ul.main-menu {
 		margin-left: auto;
 		margin-right: auto;
 	}
-	.tagline {
-		text-align: center;
-		float: none;
-		margin-left: auto;
-		margin-right: auto;
-		margin-top: 5px;
-	}
 	@keyframes hero-expand {
 	  0% {
 	    height: 0px;
@@ -560,6 +568,12 @@ ul.main-menu {
 		display: none;
 	}
 	.hero-title {
-		margin-top: $top-margin-mobile;
+		margin-top: $top-margin-mobile - 30px;
+	}
+	.brand {
+		font-size: 38px;
+	}
+	.brand-tagline {
+		font-size: 17px;
 	}
 }

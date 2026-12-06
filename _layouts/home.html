@@ -10,18 +10,17 @@
       {% include nav-home.html %}
     </div>
     <div class="hero-title">
-      {{ site.title }}
+      <div class="brand">{{ site.title }}</div>
+      <div class="brand-tagline">{{ site.description }}</div>
+      <div class="brand-by">by {{ site.byline }}</div>
     </div>
     <div class="hero">
       <div class="hero-inner">
         <div class="portrait">
-          <img alt="Portrait of {{ site.title }}" src="{{ site.url }}/{{ site.picture }}">
+          <img alt="Portrait of {{ site.author }}" src="{{ site.url }}/{{ site.picture }}">
         </div>
         <div class="desktop-nav">
           {% include nav-home.html %}
-        </div>
-        <div class="tagline">
-          {{ site.description }}
         </div>
       </div>
     </div>
