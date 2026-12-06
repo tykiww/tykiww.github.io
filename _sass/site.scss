@@ -492,3 +492,34 @@ ul.main-menu {
 		display: none;
 	}
 }
+
+// Featured page: plain lists of articles, videos and research
+.featured-heading {
+  margin-top: 1.6em;
+
+  &:first-of-type {
+    margin-top: .2em;
+  }
+}
+
+.featured-list {
+  list-style: none;
+  margin: .4em 0 0;
+  padding: 0;
+
+  li {
+    margin: 0 0 1em;
+    padding-left: 0;
+  }
+
+  a {
+    font-weight: bold;
+    color: $background-color;
+  }
+}
+
+.featured-meta {
+  display: block;
+  font-size: .85em;
+  opacity: .75;
+}

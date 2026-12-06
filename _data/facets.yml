@@ -4,7 +4,7 @@
 #   name:  label in the circle
 #   note:  small line under the name (optional)
 #   url:   where it goes; a full https:// URL opens in a new tab
-#   icon:  linkedin, github, huggingface, workforceiq, chart or pulse
+#   icon:  linkedin, github, huggingface, workforceiq, chart, featured or pulse
 #          (add more in _includes/facet-icon.html)
 #   size:  1 (small), 2 (medium) or 3 (large); defaults to 2
 #   posts: true to show the post count as the note
@@ -23,10 +23,10 @@
   size: 3
   lead: true
 
-- name: Code
-  note: GitHub
-  url: https://github.com/tykiww
-  icon: github
+- name: AI
+  note: Hugging Face
+  url: https://huggingface.co/tykiww
+  icon: huggingface
   size: 2
 
 - name: Analytics
@@ -41,8 +41,14 @@
   icon: workforceiq
   size: 2
 
-- name: AI
-  note: Hugging Face
-  url: https://huggingface.co/tykiww
-  icon: huggingface
+- name: Featured
+  note: Articles & videos
+  url: /featured/
+  icon: featured
+  size: 2
+
+- name: Code
+  note: GitHub
+  url: https://github.com/tykiww
+  icon: github
   size: 2

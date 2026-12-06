@@ -47,7 +47,9 @@ rather than the headline.
 ## Capabilities and Constraints
 
 - No email address on the site.
-- No "newsroom" or press page (Tyki finds it pretentious).
+- No "newsroom" or press page (Tyki finds it pretentious). A plain Featured
+  list (`/featured/`, from `_data/featured.yml`) of articles, videos and
+  research is fine: one Poets&Quants piece, not every mention.
 - No analytics currently (Google Analytics was removed on purpose).
 - New posts "in my lane" are planned; until then the 2017-2020 posts are the
   body of writing.
@@ -63,8 +65,9 @@ rather than the headline.
   from the portrait, each on its own spoke, scattered so related things are
   not clumped together. No categories and no group labels.
 - Binding: show only facets that have something behind them. Today: Career
-  (LinkedIn), Code (GitHub), Analytics, WorkforceIQ (workforce-iq.com), AI
-  (Hugging Face). The portrait at the centre is the Bio link. A new facet is
+  (LinkedIn), AI (Hugging Face), Analytics, WorkforceIQ (workforce-iq.com),
+  Featured (articles, videos, research) and Code (GitHub), with Code at the
+  top on wide screens. The portrait at the centre is the Bio link. A new facet is
   one more entry in `_data/facets.yml`.
 - Each facet carries a relevant icon: brand marks for outside profiles,
   simple line icons otherwise.
