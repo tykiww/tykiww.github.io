@@ -1,12 +1,12 @@
 ---
 layout: post
 title:  "Alteryx and R Integration"
-image: "http://revolution-computing.typepad.com/.a/6a010534b1db25970b01b8d26cc8ed970c-pi"
+image: "https://web.archive.org/web/20220615190437im_/https://revolution-computing.typepad.com/.a/6a010534b1db25970b01b8d26cc8ed970c-pi"
 excerpt: "Using software with R"
 project: true
 ---
 
-![Header image for the post on using R inside Alteryx](http://revolution-computing.typepad.com/.a/6a010534b1db25970b01b8d26cc8ed970c-pi)
+![Alteryx workflow with annotated steps: load customer transactions and demographics, blend them, fit a logistic regression in the R-based tool, score the model, and output a Tableau file](https://web.archive.org/web/20220615190437im_/https://revolution-computing.typepad.com/.a/6a010534b1db25970b01b8d26cc8ed970c-pi)
 
 I'm an R guy, and when I'm asked to use other types of software, the first thing I think up of is.. How can I integrate this with R? Come Alteryx: a software company based in Irvine, California. 
 
