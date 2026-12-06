@@ -1,6 +1,6 @@
 # tykiww.github.io
 
-Personal site for Tyki Wada, built with [Jekyll](https://jekyllrb.com/) and
+Personal site for Tyki W., built with [Jekyll](https://jekyllrb.com/) and
 hosted on GitHub Pages from the `master` branch: https://tykiww.github.io
 
 ## Layout
