@@ -93,7 +93,9 @@ Not bad of an estimate compared to our original 92,608 output.
 
 Images are a lot more straightforward. Take a particular shot of this car for example (640 x 478 x 3)
 
-![Photo of a car, 640 by 478 pixels](https://lh3.googleusercontent.com/proxy/aHkysmAgjn4sneogc8-RZB2yWNLHs-juhq7dQGdgiCY1qJjndGDTdgvztPWU8Wgx1BTSjLPYRKEOMWcsQgA1KXmx8iiMZZsTpjueD5ZZAh8MWVusFSs)
+![Rear view of a dark blue 1972 Wolseley Six saloon parked among other classic cars, 640 by 478 pixels](/assets/img/car-640x478.jpg)
+
+<small>Photo: [DeFacto](https://commons.wikimedia.org/wiki/File:Wolseley_Six_Automatic_1972_rear_view.jpg), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/), via Wikimedia Commons. Resized to 640 x 478.</small>
 
 This means that our image is has a total of `640*478 = 305920` pixels. Luckily for us, pixels scale by a factor of 3 (rgb). So our total byte count is `640*478*3 = 917760` (almost as many bytes as that table above). If you have more images with a shape of (1000 x 640 x 478 x 3) you've already got 1 gigabyte of images.
 
