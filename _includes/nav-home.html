@@ -1,7 +1,6 @@
     <nav class="nav-home">
       <ul class="menu">
             {% for link in site.data.navigation %}
-				    {% if include.skip_home and link.url == '/' %}{% continue %}{% endif %}
 				    {% if link.url contains 'http' %}
 				        {% assign domain = '' %}
 				        {% else %}

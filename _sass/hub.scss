@@ -1,0 +1,419 @@
+// Home page: the facet hub.
+// Without JavaScript the facets are a centred row of circles under the
+// portrait; hub.js adds .is-scattered (spokes, orbit rings, scatter) and
+// .is-in (the entrance).
+
+$hub-wall: $background-color;          // the original maroon, #873734
+$hub-node: #ecf0f1;
+$hub-ink: #1d1a1a;
+$hub-on: #f4e9e6;                       // type set straight on the wall
+$hub-on-soft: #e8d3cf;
+$hub-muted: #5b5350;
+$hub-font: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$hub-spring: cubic-bezier(.34, 1.45, .5, 1);
+$hub-out: cubic-bezier(.16, 1, .3, 1);
+
+.hub-page {
+  margin: 0;
+  background: $hub-wall;
+  color: $hub-on;
+  font-family: $hub-font;
+  -webkit-font-smoothing: antialiased;
+
+  ::selection {
+    background: $hub-node;
+    color: $hub-wall;
+  }
+}
+
+.hub {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: clamp(24px, 4vw, 56px) clamp(20px, 5vw, 72px);
+}
+
+.hub-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(40px, 4.6vw, 64px);
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: $hub-on;
+}
+
+.hub-tagline {
+  margin: 12px 0 0;
+  font-size: clamp(17px, 1.6vw, 23px);
+  font-weight: 500;
+  color: $hub-on-soft;
+}
+
+.hub-stage {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 24px 0;
+}
+
+.hub-lines {
+  display: none;
+}
+
+.hub-core {
+  --core: clamp(124px, 19vh, 170px);
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: var(--core);
+  height: var(--core);
+  border-radius: 50%;
+  z-index: 2;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 3px solid $hub-on;
+    outline-offset: 16px;
+  }
+}
+
+// the portrait is the Bio link; like a facet, the face hops and the link
+// stays still
+.hub-core-face {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hub-core-disc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: $hub-node;
+  box-shadow: 0 0 0 8px $hub-node;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// name tag on the bottom of the portrait ring: the wall colour inside a thin
+// pale ring, the same pairing as the lead facet's ring
+.hub-core-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translate(-50%, 50%);
+  padding: 4px 14px 5px;
+  border-radius: 999px;
+  background: $hub-wall;
+  box-shadow: 0 0 0 2px $hub-node;
+  color: $hub-on;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.hub-facets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.facet {
+  --chars: 8; // the name's length, set per facet so long names shrink to fit
+  --d: clamp(110px, 14.6vh, 132px);
+  width: var(--d);
+  height: var(--d);
+}
+.facet--s1 { --d: clamp(96px, 12.4vh, 112px); }
+.facet--s3 { --d: clamp(128px, 17.5vh, 158px); }
+
+// the link is the still hit area; the disc inside it is what moves, so a
+// pointer near the edge never loses hover mid-hop
+.facet a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  text-decoration: none;
+  color: $hub-ink;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 3px solid $hub-on;
+    outline-offset: 5px;
+  }
+}
+
+.facet-disc {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  background: $hub-node;
+  transition: opacity .25s ease-out;
+}
+
+// the facet visitors should reach first wears the portrait's ring
+.facet--lead .facet-disc {
+  box-shadow: 0 0 0 5px $hub-wall, 0 0 0 7px $hub-node;
+}
+.facet--lead a:focus-visible {
+  outline-offset: 11px;
+}
+
+.facet-icon {
+  width: calc(var(--d) * .19);
+  height: calc(var(--d) * .19);
+  margin-bottom: 2px;
+}
+
+.facet-icon.facet-icon--wide {
+  // the logomark is wide and made of fine dots, so it runs larger to carry
+  // the same weight as the solid marks
+  width: calc(var(--d) * .32);
+  height: calc(var(--d) * .25);
+
+  .wiq-w { opacity: .55; }
+}
+
+.facet-name {
+  font-weight: 600;
+  font-size: min(calc(var(--d) * .165), calc((var(--d) - 26px) / (var(--chars) * .6)));
+  white-space: nowrap;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+}
+
+.facet-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: max(11px, calc(var(--d) * .1));
+  font-weight: 500;
+  white-space: nowrap;
+  color: $hub-muted;
+}
+
+.facet-out {
+  width: 11px;
+  height: 11px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// ---- Scattered hub (JavaScript on) ----
+
+.hub-stage.is-scattered {
+  display: block;
+  padding: 0;
+
+  .hub-lines {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .hub-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(.6);
+    opacity: 0;
+    transition: transform .7s $hub-spring, opacity .4s ease-out;
+  }
+
+  .hub-facets {
+    display: block;
+  }
+
+  .facet {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+    transform: translate(0, 0) scale(.25);
+    opacity: 0;
+    z-index: 1;
+    transition:
+      transform .95s $hub-spring calc(var(--i) * 90ms + 280ms),
+      opacity .3s ease-out calc(var(--i) * 90ms + 280ms);
+  }
+}
+
+.hub-spoke {
+  stroke: rgba(244, 233, 230, .5);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition:
+    stroke-dashoffset .95s $hub-out calc(var(--i) * 90ms + 280ms),
+    stroke .25s ease-out;
+
+  &.is-hot {
+    stroke: rgba(244, 233, 230, .95);
+  }
+}
+
+.hub-ring {
+  fill: none;
+  stroke: rgba(244, 233, 230, .17);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 8;
+  opacity: 0;
+  transition: opacity 1.2s ease-out .6s;
+}
+
+.hub-stage.is-in {
+  .hub-core {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  .facet {
+    transform: translate(var(--x), var(--y)) scale(1);
+    opacity: 1;
+  }
+
+  .hub-spoke {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .hub-ring {
+    opacity: 1;
+  }
+
+  // the hop: a quick jump and settle, on hover or keyboard focus
+  .facet a:hover .facet-disc,
+  .facet a:focus-visible .facet-disc,
+  .hub-core:hover .hub-core-face,
+  .hub-core:focus-visible .hub-core-face {
+    animation: facet-hop .5s $hub-out;
+  }
+
+  .hub-facets:has(a:hover) .facet a:not(:hover) .facet-disc {
+    opacity: .82;
+  }
+}
+
+@keyframes facet-hop {
+  0%   { transform: translateY(0); }
+  35%  { transform: translateY(-14px); }
+  70%  { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+
+// the circle that grows to fill the screen on click
+.facet-burst {
+  position: fixed;
+  z-index: 50;
+  border-radius: 50%;
+  background: $hub-node;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (max-width: 700px) {
+  .hub-id {
+    text-align: center;
+  }
+
+  .hub-tagline {
+    font-size: clamp(14px, 4.4vw, 17px);
+  }
+
+  .hub-stage {
+    min-height: 480px;
+    margin-top: 12px;
+  }
+
+  // phones: smaller circles, sized from the screen width, holding just the
+  // icon and the name; the note stays for screen readers
+  .hub-core {
+    --core: clamp(96px, 28vw, 116px);
+  }
+
+  .facet { --d: clamp(84px, 23vw, 94px); }
+  .facet--s1 { --d: clamp(76px, 20vw, 86px); }
+  .facet--s3 { --d: clamp(92px, 26vw, 106px); }
+
+  .facet-disc {
+    padding: 7px;
+  }
+
+  .facet-icon {
+    width: calc(var(--d) * .24);
+    height: calc(var(--d) * .24);
+  }
+
+  .facet-icon.facet-icon--wide {
+    width: calc(var(--d) * .38);
+    height: calc(var(--d) * .3);
+  }
+
+  .facet-name {
+    font-size: min(calc(var(--d) * .175), calc((var(--d) - 14px) / (var(--chars) * .58)));
+  }
+
+  .facet-note {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-stage.is-scattered {
+    .hub-core,
+    .facet,
+    .hub-spoke,
+    .hub-ring {
+      transition: none;
+    }
+  }
+
+  .hub-stage.is-in .facet a:hover .facet-disc,
+  .hub-stage.is-in .facet a:focus-visible .facet-disc,
+  .hub-stage.is-in .hub-core:hover .hub-core-face,
+  .hub-stage.is-in .hub-core:focus-visible .hub-core-face {
+    animation: none;
+  }
+}
