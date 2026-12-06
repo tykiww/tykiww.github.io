@@ -7,7 +7,7 @@
       <i class="fa fa-bars" aria-hidden="true"></i>
     </div>
     <div class="mobile-menu">
-      {% include nav-home.html %}
+      {% include nav-home.html skip_home=true %}
     </div>
     <main class="home">
       <div class="home-card">
@@ -18,7 +18,7 @@
           <h1 class="brand">{{ site.title }}</h1>
           <div class="brand-tagline">{{ site.description }} <span class="by">by {{ site.author }}</span></div>
           <div class="desktop-nav">
-            {% include nav-home.html %}
+            {% include nav-home.html skip_home=true %}
           </div>
         </div>
       </div>
