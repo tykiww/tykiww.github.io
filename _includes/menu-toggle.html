@@ -1,0 +1,23 @@
+{% comment %}
+  Loads jQuery (once) and wires up the mobile menu button.
+  Params:
+    blur   - jQuery selector for the elements to blur while the menu is open
+    accent - if set, the menu button starts out highlighted
+    color_toggle - if set, the button changes color while the menu is open
+{% endcomment %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script>
+  $(function() {
+    var menuOpen = false;
+    {% if include.accent %}$('.menuAc').css('color', 'rgba(52, 152, 219, 1)');{% endif %}
+    $('.menuAc').click(function() {
+      $(this).next('.menuMobil').animate({width: 'toggle'}, 350);
+      menuOpen = !menuOpen;
+      $('{{ include.blur }}').css('filter', menuOpen ? 'blur(5px)' : 'blur(0px)');
+      if (menuOpen) {
+        $('ul.menu').css('animation-duration', '0.1s');
+      }
+      {% if include.color_toggle %}$(this).css('color', menuOpen ? 'rgba(52, 152, 219, 1)' : '#ecf0f1');{% endif %}
+    });
+  });
+</script>
