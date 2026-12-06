@@ -4,3 +4,6 @@ _site/
 .jekyll-metadata
 .bundle/
 vendor/
+
+# Impeccable design tooling (local only)
+.impeccable/

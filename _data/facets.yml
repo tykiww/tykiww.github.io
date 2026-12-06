@@ -1,0 +1,38 @@
+# Facets on the home page hub. Each entry is one circle on its own spoke.
+#
+#   name:  label in the circle
+#   note:  small line under the name (optional)
+#   url:   where it goes; a full https:// URL is treated as external
+#   size:  1 (small), 2 (medium) or 3 (large); defaults to 2
+#   posts: true to show the post count as the note
+#   lead:  true for the one facet visitors should reach first (a second ring)
+#
+# Order matters only for placement: circles are spread around the portrait in
+# this order, so adding one never moves the others much. Keep only facets that
+# have something behind them.
+
+- name: Bio
+  note: Who I am
+  url: /about/
+  size: 2
+
+- name: Career
+  note: LinkedIn
+  url: https://www.linkedin.com/in/tyki-w
+  size: 3
+  lead: true
+
+- name: Analytics
+  posts: true
+  url: /projects/
+  size: 2
+
+- name: Code
+  note: GitHub
+  url: https://github.com/tykiww
+  size: 2
+
+- name: AI
+  note: Hugging Face
+  url: https://huggingface.co/tykiww
+  size: 2
