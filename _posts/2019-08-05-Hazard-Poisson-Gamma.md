@@ -5,6 +5,7 @@ image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/Hazard/1.p
 # date:   2018-04-05
 excerpt: "Belgium's best player"
 project: true
+permalink: /Bayesian-Soccer/
 ---
 
 
