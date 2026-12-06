@@ -28,7 +28,9 @@ sass:
 # facebook: username
 google:
   #plus: #username
-  analytics: "UA-116220649-1"
+  # Google Analytics 4 measurement ID (G-XXXXXXXXXX). The old Universal
+  # Analytics ID (UA-116220649-1) stopped collecting data in 2023.
+  #analytics: "G-XXXXXXXXXX"
   #verify:
   #ad-client:
   #ad-slot:
@@ -50,23 +52,16 @@ linkedin: tyki-w
 #flickr: username
 #codepen: username
 
-# Paginate
-# if you don't need pagination, comment the *paginate* configs below
-# paginate: 5
-# paginate_path: "blog/:num/"
-
-
 # Comments
 # disqus_shortname: tykiww-github-io
 
 
-# Gems
-gems:
+# Plugins
+plugins:
   - jekyll-mentions
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-gist
-  - jekyll-paginate
 
 jekyll-mentions:
     base_url: https://github.com
