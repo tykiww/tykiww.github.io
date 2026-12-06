@@ -196,7 +196,7 @@ The AIC is a goodness of fit measurment for a model. The lower the AIC, the bett
 
 #### 2 Prediction Evaluation
 
-Having binary outcomes means that there is a possibility of type 1 and type 2 errors. A type 1 error is a false positive: Declaring something to be 0 even though it is a 1. A type 2 error is a false negative: Declaring something to be 1 even though it is a 0. 
+Having binary outcomes means that there is a possibility of type 1 and type 2 errors. A Type 1 error is a false positive: predicting 1 when the actual value is 0. A Type 2 error is a false negative: predicting 0 when the actual value is 1. 
 
 When we evaluate a type 1 and type 2 error rate, we usually create a two-way table of 1's and 0's of what we predicted vs what actually happened. To do this, we just need to grab our predicted ys and tabulate them accross our actual ys.
 
