@@ -42,7 +42,7 @@ Type whatever name you like, but make sure to specify "HTTP referrers" as one of
 Afterwards, make sure to copy your key and leave it somewhere so you can remember. I'll just store it here as a vector. You'll need this key for any google project you'll be focused on!
 
 ```r
-key <- "AIzaSyByzQkHPZtdoCRRBxAeQL48hsZJLz8cPLs"
+key <- "YOUR_GOOGLE_API_KEY"
 ```
 
 The great thing about accessing the Google API service is how you not only have the maps service, but a plethora of other utilities: translate, adsense, shopping, and other API tools that Google allows for the public.
