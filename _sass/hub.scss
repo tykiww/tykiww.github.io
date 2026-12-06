@@ -345,19 +345,45 @@ $hub-out: cubic-bezier(.16, 1, .3, 1);
     text-align: center;
   }
 
+  .hub-tagline {
+    font-size: clamp(14px, 4.4vw, 17px);
+  }
+
   .hub-stage {
-    min-height: 560px;
+    min-height: 480px;
     margin-top: 12px;
   }
 
+  // phones: smaller circles, sized from the screen width, holding just the
+  // icon and the name; the note stays for screen readers
   .hub-core {
-    --core: 124px;
+    --core: clamp(96px, 28vw, 116px);
   }
 
-  .facet { --d: 106px; }
-  .facet--s1 { --d: 92px; }
-  .facet--s3 { --d: 122px; }
+  .facet { --d: clamp(84px, 23vw, 94px); }
+  .facet--s1 { --d: clamp(76px, 20vw, 86px); }
+  .facet--s3 { --d: clamp(92px, 26vw, 106px); }
 
+  .facet-disc {
+    padding: 7px;
+  }
+
+  .facet-icon {
+    width: calc(var(--d) * .24);
+    height: calc(var(--d) * .24);
+  }
+
+  .facet-name {
+    font-size: min(calc(var(--d) * .175), calc((var(--d) - 14px) / (var(--chars) * .58)));
+  }
+
+  .facet-note {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

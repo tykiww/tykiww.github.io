@@ -151,7 +151,7 @@ The hub fills at least one viewport (100svh) as a two-row grid. The identity blo
 
 **Without JavaScript** the stage is a centred column: the portrait with its Bio tag, then a wrapping, centred row of circles with a 20px gap, and 36px between portrait and row.
 
-**Sizes.** Portrait clamp(124px, 19vh, 170px). Facets come in three sizes: small clamp(96px, 12.4vh, 112px), medium clamp(110px, 14.6vh, 132px) (the default) and large clamp(128px, 17.5vh, 158px). At 700px and below the sizes are fixed: portrait 124px, facets 92 / 106 / 122px, the stage grows to a 560px minimum height (380px above), and the identity block centres. On phones the stage sits 12px below the tagline. Everything must fit in one viewport from 1024 × 573 to 1920 wide, and on phones from 375 × 667.
+**Sizes.** Portrait clamp(124px, 19vh, 170px). Facets come in three sizes: small clamp(96px, 12.4vh, 112px), medium clamp(110px, 14.6vh, 132px) (the default) and large clamp(128px, 17.5vh, 158px). At 700px and below, sizes follow the screen width: portrait clamp(96px, 28vw, 116px), facets clamp(76px, 20vw, 86px) / clamp(84px, 23vw, 94px) / clamp(92px, 26vw, 106px). Phone discs hold only the icon (0.24 × diameter) and the name; the note line is visually hidden but still read by screen readers. The tagline steps down to clamp(14px, 4.4vw, 17px), the stage has a 480px minimum height (380px above), and the identity block centres. On phones the stage sits 12px below the tagline. Everything must fit in one viewport from 1024 × 573 to 1920 wide, and on phones from 300 wide.
 
 ## Elevation & Depth
 
