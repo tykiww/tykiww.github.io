@@ -111,7 +111,7 @@ A single warm maroon ground carries pale circles and blush-toned type. The palet
 - **Near-Black Ink** (#1d1a1a): facet names on Cloud Disc (about 14.8:1).
 - **Blush** (#f4e9e6): type set straight on the wall: the site title, and the keyboard focus outline (about 6.7:1 on the wall). The spokes and rings are Blush at reduced opacity: spokes at 50% (rgba(244, 233, 230, .5)), brightening to 95% when their facet is hovered or focused; orbit rings at 17% (rgba(244, 233, 230, .17)).
 - **Soft Blush** (#e8d3cf): secondary type on the wall, the tagline (about 5.6:1).
-- **Warm Ash** (#5b5350): the small note line inside a disc ("LinkedIn", "Healthcare", the post count), and the outbound arrow, which inherits it.
+- **Warm Ash** (#5b5350): the small note line inside a disc ("LinkedIn", "Backing nurses", the post count), and the outbound arrow, which inherits it.
 
 ### Named Rules
 **The One Wall Rule.** The ground is Maroon Wall, flat, everywhere on the hub. Content sits on Cloud Disc circles or directly on the wall in Blush. There is no third surface.
