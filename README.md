@@ -29,3 +29,8 @@ No Ruby handy? Use Docker:
 docker run --rm -v "$PWD":/srv/jekyll -p 4000:4000 ruby:3.3 bash -c \
   "cd /srv/jekyll && bundle install && bundle exec jekyll serve --host 0.0.0.0"
 ```
+
+`Gemfile.lock` is committed so local builds use the same gem versions
+everywhere (it needs Ruby 3.x). GitHub Pages builds with its own pinned
+versions regardless. To pick up newer ones, run `bundle update github-pages`
+and commit the result.
