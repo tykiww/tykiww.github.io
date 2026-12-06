@@ -409,6 +409,22 @@ ul.main-menu {
 		  text-shadow: 1px 1px 10px #000;
 		}
 	}
+	.hf-icon {
+		width: 28px;
+		height: 28px;
+		margin: 5px;
+		margin-top: 30px;
+		padding: 5px;
+		box-sizing: content-box;
+		vertical-align: top;
+		fill: $main-color;
+		filter: drop-shadow(1px 1px 3px rgba(0, 0, 0, .8));
+		transition: fill 0.2s, filter 0.2s;
+		&:hover{
+			fill: #FFF;
+			filter: drop-shadow(1px 1px 5px #000);
+		}
+	}
 }
 .footer-social {
 	.fa {
@@ -417,6 +433,14 @@ ul.main-menu {
 	  text-shadow: 1px 1px 1px rgba(81, 81, 81, 0.3) !important;
 		&:hover{
 		  text-shadow: 1px 1px 4px rgba(81, 81, 81, 1) !important;
+		}
+	}
+	.hf-icon {
+		margin-top: 10px !important;
+		fill: $background-color !important;
+		filter: drop-shadow(1px 1px 1px rgba(81, 81, 81, 0.3)) !important;
+		&:hover{
+			filter: drop-shadow(1px 1px 3px rgba(81, 81, 81, 1)) !important;
 		}
 	}
 }
