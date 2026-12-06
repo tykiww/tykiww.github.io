@@ -11,17 +11,17 @@ project: true
 
 I'm an R guy, and when I'm asked to use other types of software, the first thing I think up of is.. How can I integrate this with R? Come Alteryx: a software company based in Irvine, California. 
 
-It's mission is to make data science readily available and easier to use for both coders and non-coders. After using it for some time, I have come to appreciate greatly the capacity for it's immediate vizualization, documented mapping, and strucured problem solving approach. Excel shuts down at less than 1M rows, but Alteryx can handle hundreds of millions. Alteryx compares with BI software companies such as PowerBI, SPSS, Salesforce, and Sisense. Yet, it is seen more as an "end to end" Saas product.
+Its mission is to make data science readily available and easier to use for both coders and non-coders. After using it for some time, I have come to appreciate greatly the capacity for its immediate vizualization, documented mapping, and strucured problem solving approach. Excel shuts down at less than 1M rows, but Alteryx can handle hundreds of millions. Alteryx compares with BI software companies such as PowerBI, SPSS, Salesforce, and Sisense. Yet, it is seen more as an "end to end" Saas product.
 
 In my opinion, Alteryx has tried a bit too hard to be an omni machine. Probably better suited towards a non-coding audience, but there is word that more top-level companies are seeking to buy in due to excel becoming "out-dated". I thought, I'd better start learning it. 
 
-**Unfortunately**, the software is only available for windows and I own a nice mac and a junk mac (got that one at a garage sale). **Fortunately**, we have tools such as VMware and Virtualbox to give us some help on how to get in. I won't be explaining how to do that, I'll just assume that you don't have a mac and just move along! If you get stuck or need some help, take a look at this site [here](https://www.extremetech.com/computing/198427-how-to-install-windows-10-in-a-virtual-machine).
+**Unfortunately**, the software is only available for windows so Mac users will need a virtual machine such as VMware or VirtualBox. **Fortunately**, we have tools such as VMware and Virtualbox to give us some help on how to get in. I won't be explaining how to do that, I'll just assume that you don't have a mac and just move along! If you get stuck or need some help, take a look at this site [here](https://www.extremetech.com/computing/198427-how-to-install-windows-10-in-a-virtual-machine).
 
 Under the assumption that you are all ready and installed, we will begin. Take a look at our basic workflow.
 
 ![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/alteryx/1.png)
 
-We'll begin by dragging our "Text Input" node onto our workflow and put in some random numbers. I just chose to create variable a:j, 1:10, square it, then divide it by 3 (a bit mundane if you ask me, but let's pretend that the data already existed). This is a subsitute for regular data. I would much rather show you how to work R with a smaller dataset than with one that I already work with.
+We'll begin by dragging our "Text Input" node onto our workflow and put in some random numbers. I just chose to create variable a:j, 1:10, square it, then divide it by 3 (a bit mundane if you ask me, but let's pretend that the data already existed). This is a substitute for regular data. I would much rather show you how to work R with a smaller dataset than with one that I already work with.
 
 ![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/alteryx/2.png)
 
@@ -33,7 +33,7 @@ Make sure it matches with the node on the text input pane. Once you see the line
 
 Now here comes the fun part (the R part is the fun part if you ask me). Inside our script console, we now have access to a blank R script. With it, we can basically use it to our leisure! The R module comes pre-packaged with a ton of libraries; tidyr, dplyr, ggplot2, [etc..](https://help.alteryx.com/9.5/Alteryx_Predictive_Analytics.htm) Even the outdated `zoo` package is contained in there. You're welcome to install more packages, but for the most case, you should be just fine. 
 
-I decided to test 3 things. 1. It's library usage 2. variable handling 3. basic coding and arithmetic capabilities. Here is my code:
+I decided to test 3 things. 1. Its library usage 2. variable handling 3. basic coding and arithmetic capabilities. Here is my code:
 
 ```r
 library(dplyr) # packages
