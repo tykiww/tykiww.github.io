@@ -11,4 +11,4 @@ Beyond work, I have a longstanding interest in **political economy, moral philos
 
 Daily, I find myself navigating the contradictions among my ideals, personal choices, and the realities of the world in which we live.
 
-However, at the end of the day, I try not to take life too seriously. I'm an avid futsal enthusiast, and one of my more unconventional ambitions is to own an indoor soccer facility someday
+However, at the end of the day, I try not to take life too seriously. I'm an avid futsal enthusiast, and one of my more unconventional ambitions is to own an indoor soccer facility someday.
