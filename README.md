@@ -29,8 +29,3 @@ No Ruby handy? Use Docker:
 docker run --rm -v "$PWD":/srv/jekyll -p 4000:4000 ruby:3.3 bash -c \
   "cd /srv/jekyll && bundle install && bundle exec jekyll serve --host 0.0.0.0"
 ```
-
-## Analytics
-
-Uncomment `google.analytics` in `_config.yml` and set a GA4 measurement ID
-(`G-XXXXXXXXXX`) to enable tracking.
