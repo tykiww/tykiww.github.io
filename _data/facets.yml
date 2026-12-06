@@ -4,7 +4,7 @@
 #   name:  label in the circle
 #   note:  small line under the name (optional)
 #   url:   where it goes; a full https:// URL opens in a new tab
-#   icon:  linkedin, github, huggingface, chart or pulse
+#   icon:  linkedin, github, huggingface, workforceiq, chart or pulse
 #          (add more in _includes/facet-icon.html)
 #   size:  1 (small), 2 (medium) or 3 (large); defaults to 2
 #   posts: true to show the post count as the note
@@ -38,7 +38,7 @@
 - name: WorkforceIQ
   note: Healthcare
   url: https://workforce-iq.com
-  icon: pulse
+  icon: workforceiq
   size: 2
 
 - name: AI

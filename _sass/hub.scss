@@ -195,6 +195,15 @@ $hub-out: cubic-bezier(.16, 1, .3, 1);
   margin-bottom: 2px;
 }
 
+.facet-icon.facet-icon--wide {
+  // the logomark is wide and made of fine dots, so it runs larger to carry
+  // the same weight as the solid marks
+  width: calc(var(--d) * .32);
+  height: calc(var(--d) * .25);
+
+  .wiq-w { opacity: .55; }
+}
+
 .facet-name {
   font-weight: 600;
   font-size: min(calc(var(--d) * .165), calc((var(--d) - 26px) / (var(--chars) * .6)));
@@ -371,6 +380,11 @@ $hub-out: cubic-bezier(.16, 1, .3, 1);
   .facet-icon {
     width: calc(var(--d) * .24);
     height: calc(var(--d) * .24);
+  }
+
+  .facet-icon.facet-icon--wide {
+    width: calc(var(--d) * .38);
+    height: calc(var(--d) * .3);
   }
 
   .facet-name {
