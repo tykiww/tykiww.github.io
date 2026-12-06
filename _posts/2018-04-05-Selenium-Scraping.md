@@ -1,15 +1,14 @@
 ---
 layout: post
 title:  "Let's scrape Amazon with RSelenium"
-image: "https://tykiww.github.io/assets/selenium/3.png"
-# date:   2018-04-05
+image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/3.png"
 excerpt: "Scraping Amazon with RSelenium in R"
 project: true
 ---
 
 You know those "I am not a robot" confirmation boxes? They always get in the way, especially when I'm trying to grab large amounts of information from google searches. Previously, I primarily scraped web content through rvest. Fast and pretty reliable, but I would often come to a wall. Then came Selenium. When I first heard what it was, I had no idea how it worked. Huh? How does a web app testing software do scraping? It took forever to figure out how to use this application (I had to learn it in python first, then translate it in R).
 
-In layman terms, web app testing is used for application developers to see the efficacy of the application by automatically testing the usefulness of the app. Yet, the process for pointing and clicking is done by identifying css or xml tags (you see where I am headed? If not, it's okay. You should start with my post learning how to use [rvest](https://tykiww.github.io/2017-07-05-luhn-with-rvest/)). From that point, grabbing the information is pretty easy. Yet, the best part about selenium is this: __It acts as if someone was just pointing and clicking from your computer rather than a bot flipping through the internet__. Hence, less likely to get shut down!
+In layman terms, web app testing is used for application developers to see the efficacy of the application by automatically testing the usefulness of the app. Yet, the process for pointing and clicking is done by identifying css or xml tags (you see where I am headed? If not, it's okay. You should start with my post learning how to use [rvest](/luhn-with-rvest/)). From that point, grabbing the information is pretty easy. Yet, the best part about selenium is this: __It acts as if someone was just pointing and clicking from your computer rather than a bot flipping through the internet__. Hence, less likely to get shut down!
 
 Of course, R may not be the easiest nor the best way to use the Selenium server (there seems to be better methods with other IDEs. ie. Firefox Selenium IDE) but I'll show you how I figured it out.
 
@@ -25,7 +24,7 @@ library(devtools)
 library("RSelenium")
 ```
 
-If you are super picky about the "proper" way to use things, there is yet another administrative task we have to go through in order to use RSelenium. You also need to get our hands on Docker, since rsDriver is not currently working. To solve this, make sure to go  and download Docker from this [site](https://store.docker.com/) after creating an account. It's free. Don't worry. Yet, I am not really in the mood to run through two separate ways to run Selenium, so I will show you how I use this. If you're interested in using Docker, check out this [cool resource](https://callumgwtaylor.github.io/blog/2018/02/01/using-rselenium-and-docker-to-webscrape-in-r-using-the-who-snake-database/) with animal species analysis using Rselenium. Slightly different from my intentions.
+If you are super picky about the "proper" way to use things, there is yet another administrative task we have to go through in order to use RSelenium. You also need to get our hands on Docker, since rsDriver is not currently working. To solve this, make sure to go  and download Docker from this [site](https://store.docker.com/) after creating an account. It's free. Don't worry. Yet, I am not really in the mood to run through two separate ways to run Selenium, so I will show you how I use this. If you're interested in using Docker, check out this [cool resource](https://web.archive.org/web/20200625025636/https://callumgwtaylor.github.io/blog/2018/02/01/using-rselenium-and-docker-to-webscrape-in-r-using-the-who-snake-database/) with animal species analysis using Rselenium. Slightly different from my intentions.
 
 We initially will begin by using the `rsDriver()` function with the correct port and browser information. Usually, as a developer tool, Firefox is the main, but since I bought this new laptop I have not once touched it. I suggest if you are following along, use Chrome browser to access Selenium. 
 
@@ -40,7 +39,7 @@ url <- "https://google.com/ncr"
 browse$navigate(url)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/1.png)
+![RStudio next to a Chrome window, controlled by Selenium, showing the Google homepage](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/1.png)
 
 One important aspect to note is unique ability of Selenium to act as if we are actually pointing and clicking on the information, so sites will not suspect us to be 'bots'. Even when we are automating any searches, we won't be knocked out for 'suspicious activity'. 
 
@@ -61,7 +60,7 @@ name <- "Walmart"
 wxbox$sendKeysToElement(list(name))
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/2.png)
+![The same setup with the Google search box showing autocomplete suggestions for Walmart](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/2.png)
 
 You'll notice immediately that the screen will start to type on it's own and work just like you were online (You can also see what is trending with 'Walmart' ahaha).
 
@@ -76,9 +75,9 @@ browse$findElement(using = 'css selector', value = "span input")$clickElement()
 
 I've hit the jackpot with odd search items. The Florida man jailed story says, "Florida man jailed for stealing $1.16 worth of doughnuts from Walmart, deputies say". No comment.
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/3.png)
+![The same setup showing Google search results for Walmart, including a news story about a Florida man jailed over doughnuts](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/3.png)
 
-You can also pull out specific images or text from the page. This will usually require an xpath for ease. I have already gone and grabbed it, but if you are curious how to pull out the xpath, take a look at one of my older [posts](https://tykiww.github.io/2017-02-05-SLR-Plotly/).
+You can also pull out specific images or text from the page. This will usually require an xpath for ease. I have already gone and grabbed it, but if you are curious how to pull out the xpath, take a look at one of my older posts.
 
 Say we wanted to pull out the industry marker and explanation from this page. We will begin by finding the xpath for both of those items.
 
@@ -96,7 +95,7 @@ item1 <- industry$getElementText()[[1]][1]
 item2 <- explanation$getElementText()[[1]][1]
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/4.png)
+![R console output showing the scraped industry, Retail company, and a description of Walmart Inc.](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/selenium/4.png)
 
 Pretty simple huh? I'll just finish by column binding the strings, then we have ourselves a mini-dataset.
 

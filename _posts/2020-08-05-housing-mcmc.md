@@ -2,7 +2,6 @@
 layout: post
 title:  "Housing and Markov Chain Monte Carlo"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mcmc_house_price/four.png"
-# date:   2019-09-05
 excerpt: "Housing Value of the Top 10 States"
 project: true
 ---
@@ -96,7 +95,7 @@ Distributions of each of the groups are as follows. Not all the data looks rough
 boxplot(Zhvi ~ State, data = hvi) 
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mcmc_house_price/one.png)
+![Boxplots of home value index for Alaska, Hawaii, Massachusetts, Maryland and New Jersey, with Hawaii highest](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mcmc_house_price/one.png)
 
 ### Prior Elicitation
 
@@ -264,7 +263,7 @@ plot(mc_val$`Posterior mu`, type = 'l', col = "blue")
 par(mfrow = c(1,1))
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mcmc_house_price/two.png)
+![Trace plots of the posterior variance, which is spiky, and the posterior mean, which is flat after the first iteration](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mcmc_house_price/two.png)
 
 These traceplots show quick convergence. The variance looked rather healthy and converged immediately. For µ, we can take a look at the data without plotting and notice that there is a huge jump in mu from 0 to 129851 then convergence on the third value. We will burn the first 50 just to be safe. If we see a lot of oscillating, this means that we have a healthy markov chain
 
@@ -279,7 +278,7 @@ acf(mc_val$`Posterior mu`)
 par(mfrow = c(1,1))
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mcmc_house_price/three.png)
+![Autocorrelation plots for the posterior variance and mean, with no correlation beyond lag 0](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mcmc_house_price/three.png)
 
 Both plots show no serious correlation in any multiple from 1-50. Usually, if there are bars that exceed the blue lines, it means there is autocorrelation. These plots are also used for time-series analysis. We will keep all our values for the Maryland posterior
 
@@ -300,7 +299,7 @@ Other assessments and plots can be made as follows:
 persp(kde2d(mc_val$`Posterior mu`, mc_val$`Posterior sig2`), phi = , 65,theta = 60, xlab = "µ", ylab = "sigma^2")
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mcmc_house_price/four.png)
+![Three-dimensional perspective plot of the joint posterior of the mean and variance, a narrow spike at small variance](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mcmc_house_price/four.png)
 
 Image plots give us a heat map of the same thing from a birds eye view, a relatively precise variance. Contour lines show us the Z distribution density. This will most likely give us posterior values that are closely knit.
 
@@ -310,7 +309,7 @@ contour(kde2d(mc_val$`Posterior mu`, mc_val$`Posterior sig2`), add = TRUE)
 mtext(expression(sigma^2), side =2, line = 2.5)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mcmc_house_price/five.png)
+![Heat map with contour lines of the joint posterior of the mean and variance, concentrated near the bottom at small variance](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mcmc_house_price/five.png)
 
 ### Comparing distributions
 
@@ -340,7 +339,7 @@ lines(density(nj_val$`Posterior sig2`), col = "green") ; lines(density(ma_val$`P
 legend("topright", rep(3,1), state_codes, c("red", "blue", "green", "brown", "black"))
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mcmc_house_price/six.png)
+![Overlaid density curves of the posterior variance for five states, with Alaska the narrowest and Hawaii the widest](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mcmc_house_price/six.png)
 
 Hawaii is not significantly larger than any of the other states because the intervals don't contain 1. This will mean that the none of the other comparisons will yield much of a difference.
 

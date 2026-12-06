@@ -1,8 +1,7 @@
 ---
 layout: post
 title:  "Too much data, what do I do?"
-image: "https://tykiww.github.io/img/step/step8.png"
-# date:   2017-12-05
+image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/step/step8.png"
 excerpt: "Stepwise Regression in R"
 project: true
 ---
@@ -10,7 +9,7 @@ project: true
 
 What do you do when you have too many variables, you don't know what to do? Which ones are the most important? How many is too much, where it impedes your model's ability to perform a regression? 
 
-A useful technique for this may be the stepwise regression. The stepwise is a certain type of model selection technique that considers many models within the dataset and chooses the best one. It is actually very similar to the *lasso* regression case, but on a discrete level. Each of the explanatory variables are treated categorically as "in" or "out” and compared with a penalty score called AIC. I'll explain more of that later. This technique may be confused with the `leaps()` function which takes into account all possible regression approaches. This technique is probably not advised with datasets larger than 5 variables, as it was deemed "computationally impossible" after 16 variables by a past statistician. Of course, it's not impossible, but he was doing it by hand and matrix algebra is a bear. If you're curious about a general overview of what I was talking about, click [here](http://www.stat.columbia.edu/~martin/W2024/R10.pdf) for more info. 
+A useful technique for this may be the stepwise regression. The stepwise is a certain type of model selection technique that considers many models within the dataset and chooses the best one. It is actually very similar to the *lasso* regression case, but on a discrete level. Each of the explanatory variables are treated categorically as "in" or "out” and compared with a penalty score called AIC. I'll explain more of that later. This technique may be confused with the `leaps()` function which takes into account all possible regression approaches. This technique is probably not advised with datasets larger than 5 variables, as it was deemed "computationally impossible" after 16 variables by a past statistician. Of course, it's not impossible, but he was doing it by hand and matrix algebra is a bear. If you're curious about a general overview of what I was talking about, click [here](https://web.archive.org/web/20180826145408/http://www.stat.columbia.edu:80/~martin/W2024/R10.pdf) for more info. 
 
 Anyways, I'm here to explain a little more about the stepwise regression case for large datasets. Stepwise is a combination of both backward elimination and forward selection techniques. Extremely useful, it determines the best "AIC" and throws out the worse "AIC". Thus, making it the combination of both forward and backwards elimination. 
 
@@ -32,7 +31,7 @@ summary(modelss(n=12, p=10))
 summary(modelss(n=11, p=10)) # nrows = ncols, need more rows! undefined SSE.
 ```
 
-![](https://tykiww.github.io/img/step/step1.png)
+![R output of a linear model with as many columns as rows: all residuals are zero and the standard errors are NA because no degrees of freedom remain](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/step/step1.png)
 
 Remember, number of columns is p+1. Some call it k. We notice that we just have perfect fit models if the rows don't exceed the columns.
 
@@ -50,7 +49,7 @@ On the other hand, some people actually prefer to use the (BIC) Bayes informatio
     
 For the sake of interpretation, let's just look at AIC. We'll go into the data and start our model selection. 
 
-Data originally came from the [NIH BioLINCC](https://biolincc.nhlbi.nih.gov/register/) portal. You have to make an account to request the data and it takes about a day to receive it. Kind of a hassle to get approved. I also found other github libraries with the [information](https://github.com/hakyim/Framingham), but I cleaned it for my purposes. You can take download mine from [here](https://raw.githubusercontent.com/tykiww/projectpage/master/datasets/Model%20Selection/frmgham2.csv). The data looks for patients that had or didn't have any cardiovascular disease. I'm not much of a bioinformatics guy, but this is a neat dataset to work on our stepwise case! Just know that any analysis I make regarding health practices is definitely not informed. Just observed from the data!
+Data originally came from the [NIH BioLINCC](https://web.archive.org/web/20231210125147/https://biolincc.nhlbi.nih.gov/register/) portal. You have to make an account to request the data and it takes about a day to receive it. Kind of a hassle to get approved. I also found other github libraries with the [information](https://github.com/hakyim/Framingham), but I cleaned it for my purposes. You can take download mine from [here](https://raw.githubusercontent.com/tykiww/projectpage/master/datasets/Model%20Selection/frmgham2.csv). The data looks for patients that had or didn't have any cardiovascular disease. I'm not much of a bioinformatics guy, but this is a neat dataset to work on our stepwise case! Just know that any analysis I make regarding health practices is definitely not informed. Just observed from the data!
 
 Let's get started. Our packages of interest are below. I won't be explaining any of them, but the first one is a cleaning package, and ROCR is used for prediction performance concerning a Logistic Regression. I will hopefully be making a post about a logistic regression soon, but it might be a little while. It just takes a while to find fun data to work with and explain!
 
@@ -119,7 +118,7 @@ heart$education <- relevel(heart$education,ref="college")
 lapply(heart[cols],levels) # checking levels
 ```
 
-![](https://tykiww.github.io/img/step/step2.png)
+![R glimpse output of the heart dataset, with 3,658 observations of 14 variables](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/step/step2.png)
 
 Now, one of the key details not to miss is to create both train and test datasets. For prediction, we want to make sure that our values will extend to other situations. Remember to keep about 70-80% of the data in the training set and start working. 
 
@@ -146,7 +145,7 @@ biggestmodel.forward <- formula(glm(CVD~.,data=h.train, family = "binomial"))
 out.framforward <- step(minmodel.forward,direction="forward",scope=biggestmodel.forward)
 ```
 
-![](https://tykiww.github.io/img/step/step3.png)
+![R output of forward selection, ending at a model with an AIC of 2846.85](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/step/step3.png)
 
 I've done a lot of explaining earlier, so I won't write much here. Just know that the forward case starts with the minimum model, with no variables and builds the model until they have a model that creates the lowest AIC values. 
 
@@ -155,7 +154,7 @@ I've done a lot of explaining earlier, so I won't write much here. Just know tha
 out.frambackward <- step(glm(CVD~.,data=h.train,family="binomial"))
 ```
 
-![](https://tykiww.github.io/img/step/step4.png)
+![R output of backward selection, ending at a model with the same AIC of 2846.85](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/step/step4.png)
 
 The backwards selection takes the whole model by specifying `~ .` and works backwards by taking out the worst variables. Remember, we cannot do a backwards selection if number of columns don't exceed the number of rows!
 
@@ -168,7 +167,7 @@ biggestmodel.stepwise<-formula(glm(CVD~.,data=h.train, family = "binomial"))
 out.framstepwise<-step(minmodel.stepwise,direction="both", scope=biggestmodel.stepwise)
 ```
 
-![](https://tykiww.github.io/img/step/step5.png)
+![R output of stepwise selection, showing the change in deviance and AIC from adding or dropping each variable](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/step/step5.png)
 
 The output is large, so I will spare you the information besides the most important details. Our stepwise regression pulled out the most important variables. Our seemingly "best" model is shown as:
 
@@ -207,7 +206,7 @@ exp(coef(out.framstepwise))-1
 exp(confint(out.framstepwise))-1
 ```
 
-![](https://tykiww.github.io/img/step/step6.png)
+![R output of the final model's exponentiated coefficients, such as 1.29 for male gender](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/step/step6.png)
 
 Instead of taking a look at more interpretations, constructing our ROC curve will help us see how our model prediction is doing for us. Our AUC value is 0.7461639, not bad, but not great. We see how the curve does not cover all of our interpreted values.
 
@@ -219,7 +218,7 @@ plot(train.perf,xlab = "1-specificity",ylab = "sensitivity", main = "ROC Curve")
 performance(train.pred,measure="auc") # 0.7461639
 ```
 
-![](https://tykiww.github.io/img/step/step7.png)
+![ROC curve for the training data, with sensitivity against 1-specificity](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/step/step7.png)
 
 We'll now compare both the Train and test AUC and plots together. Make sure to specify `add=TRUE` to lay one plot over the other.
 
@@ -233,7 +232,7 @@ plot(test.perf,xlab = "1-specificity",ylab = "sensitivity",
 performance(test.pred,measure="auc") # 0.7285064 pretty good but not great. 
 ```
 
-![](https://tykiww.github.io/img/step/step8.png)
+![ROC curves for the training and test data drawn on the same axes](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/step/step8.png)
 
 Not bad, our test case does not predict as great as our training data. This isn't a bad thing since it's so close. Just know that there is variation when we are trying to predict out of this example!
 

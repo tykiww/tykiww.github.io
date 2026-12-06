@@ -2,7 +2,6 @@
 layout: post
 title:  "Optimum Pricing with Cross-Price Elasticity"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/CPE/two.png"
-# date:   2018-04-05
 excerpt: "Elastic?"
 project: true
 ---
@@ -11,9 +10,9 @@ Calculating Cross-Price Elasticity and some tricks in R.
 
 Raise or lower the price? How much money could we actually make? How sensitive are people towards price change?
 
-![](http://econs.com.sg/wp-content/uploads/Inelastic-Demand.png)
+![Cartoon titled Inelastic Demand, in which a shopper buys milk at 80 cents, and still buys it at 2 dollars 40 because she needs it](https://web.archive.org/web/20240125191644im_/http://www.econs.com.sg/wp-content/uploads/Inelastic-Demand.png)
 
-One way to figure this out is [dynamic pricing](https://tykiww.github.io/2018-05-05-Dynamic-Chocolate-Pricing/). However, there are simpler methods especially when you know how to run a regression. Let's download the UCI retail dataset to see what we can discover.
+One way to figure this out is [dynamic pricing](/Dynamic-Chocolate-Pricing/). However, there are simpler methods especially when you know how to run a regression. Let's download the UCI retail dataset to see what we can discover.
 
 <hr>
 
@@ -96,7 +95,7 @@ ggplot(elast,aes(y = Quantity,x = UnitPrice)) + geom_point(color='steel blue') +
     ## UnitPrice 
     ## -5.991306
     
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/CPE/one.png)
+![Scatterplot of quantity against unit price with a nearly flat linear fit, most points at low prices](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/CPE/one.png)
 
 Our R squared value is below 0.05 which seems to be rather low. However, we may interpret this coefficient as such: A one percent change in price will decrease the amount of lunchboxes sold by over 500 percent. There is evidence to suggest that quantity of lunchboxes demanded is very responsive to a change in the good’s price.
 
@@ -115,7 +114,7 @@ ggplot(elast,aes(y = log(Quantity),x = log(UnitPrice))) + geom_point(color='stee
     ## log(UnitPrice) 
     ##      -1.998695  
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/CPE/two.png)
+![Scatterplot of log quantity against log unit price with a downward-sloping green regression line](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/CPE/two.png)
 
 We notice that the model has reduced skewedness with a lower MSE and better Rsq value. This is more indicative of the correct model. The interpretation of this output is the same as the last, however with more accurate results: A one percent change in price will decrease the amount sold by 199% percent. We notice that the elasticity is negative, yet below -1 making it very inelastic (the percentage change in quantity demanded is larger than that in price). Depending on where we price our object, we should be able to determine the optimal price opint for this demand.
 

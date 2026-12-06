@@ -2,7 +2,6 @@
 layout: post
 title:  "Seasonal Time Series in ARIMA"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/arima12/ener2.png"
-# date:   2017-03-05
 excerpt: "Seasonal ARIMA using R"
 project: true
 ---
@@ -11,7 +10,7 @@ project: true
 
 *What is the MONTHLY US residential energy consumption for the next 2 years?*
 
-![](http://needtoknow.nas.edu/energy/media/media_browser_uploads/images/item_1_.jpg)
+![Pie chart of U.S. residential energy use in 2015, with space heating the largest slice at 27.3%](https://web.archive.org/web/20240524062643im_/http://needtoknow.nas.edu/energy/media/media_browser_uploads/images/item_1_.jpg)
 
 Monthly values tend to rise and fall according to season. It's just how people are! For example, winter holidays seem to bring in some the highest volume of retail revenue in a year. On the other hand, ice cream sales decrease on aggregate during this period.
 
@@ -46,13 +45,13 @@ plot(energy,
      )
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/arima12/ener1.png)
+![Time series plot of monthly U.S. residential energy consumption in trillion Btu, rising and falling in a repeating seasonal pattern](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/arima12/ener1.png)
 
 Well, how odd! The values seem like they move in a periodic pattern. Most likely due to seasonal consumption of energy. The two peaks may be explained by the energy used to heat homes in the winter and air conditioning during the summer. Otherwise, the plot doesn't seem to have many abnormalities.
 
 ### The Model
 
-Next, we can do a similar process in identifying the parameter estimate and errors. But wait.. What are all these ones doing and what does this twelve mean? Well, if you have time, you might want to take a look at the explanations under the [arima(1,1,1)](https://tykiww.github.io/2017-01-05-fitting-an-arima111/) for the first component. The next (1,1,1)_12 stands for the seasonal component of the arima model. The first three perform a time-series of additive data corresponding year to year while the last three ones take into consideration the oscillating month to month pattern (hence the 12 for the twelve months in a year). Of course, these values may be adjusted for further fine-tuned investigation, yet this model seems to suffice for general patterns.
+Next, we can do a similar process in identifying the parameter estimate and errors. But wait.. What are all these ones doing and what does this twelve mean? Well, if you have time, you might want to take a look at the explanations under the arima(1,1,1) for the first component. The next (1,1,1)_12 stands for the seasonal component of the arima model. The first three perform a time-series of additive data corresponding year to year while the last three ones take into consideration the oscillating month to month pattern (hence the 12 for the twelve months in a year). Of course, these values may be adjusted for further fine-tuned investigation, yet this model seems to suffice for general patterns.
 
 ```r
 library(astsa)                              # Don't forget to install necessary packages!!
@@ -90,7 +89,7 @@ energy.future$pred
     ## [15] 2028.283 1807.156 1356.549 1299.898 1477.043 1725.974 1674.827
     ## [22] 1403.306 1309.507 1545.331 2134.530 2427.380 2024.174
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/arima12/ener2.png)
+![Energy consumption time series extended with a red 27-month forecast and a gray confidence band](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/arima12/ener2.png)
 
 Now look at that! We have a simple graphic forcasting the next 27 months and the individual values. This was definitely less coding than a non-seasonal arima despite how fearful the data looks. There was no need to transform the data, and it takes half the lines of code. 
 
@@ -118,7 +117,7 @@ polygon(c(322:348,rev(322:348)),c(L,rev(U)),col = "light gray", border=NA)# Fill
 lines(322:348,energy.future$pred,col="red",type="b",pch=8)                # and lower bounds in the prediction.
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/arima12/ener3.png)
+![Residential energy consumption with the forecast in red, dashed blue lower and upper limits, and a shaded confidence band](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/arima12/ener3.png)
 
 ### Conclusion
 

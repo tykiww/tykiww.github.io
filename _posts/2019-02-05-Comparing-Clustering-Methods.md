@@ -2,21 +2,20 @@
 layout: post
 title:  "Comparing Clustering Techniques"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/four.png"
-# date:   2019-02-05
 excerpt: "Experimenting with  More Algorithms"
 project: true
 ---
 
 At times, clustering can get subjective. Our goal is to use quantitative model evaluation to see if we're doing things correct.
 
-![](http://anthony.liekens.net/images/datamining-dogbert.png)
+![Dogbert comic in which Dogbert advises data mining to find hidden sales trends, and finds sales to left-handed squirrels](https://web.archive.org/web/20220616004145im_/http://anthony.liekens.net/images/datamining-dogbert.png)
 
 There are so many clustering techniques, sometimes we get confused on which ones to use. If we are to be try to be mutually exclusive about our techniques, we may separate them into 3 groups: Partitional methods, heiarchial methods, and symbolic methods.
 
 <hr>
 **Partitional methods** produce a single partition or clustering of the data elements. Some examples include k-means, PAM, CLARA, [CLARANS](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=1033770), etc.. Each methodology created for their uniquity in computing time, efficiency, or performance.
 
-**Heiarchial Methods** produce a series of nested partitions, each of which represent a possible clustering of the data elements. heiarchial methods can work in an agglomerative (large clusters split) or divisive (small clusters grouped) way. The product is usually described in terms of [dendograms](https://tykiww.github.io/2017-05-05-phylogenetic-trees/). Methods include: BSP, HAC, etc.
+**Heiarchial Methods** produce a series of nested partitions, each of which represent a possible clustering of the data elements. heiarchial methods can work in an agglomerative (large clusters split) or divisive (small clusters grouped) way. The product is usually described in terms of dendograms. Methods include: BSP, HAC, etc.
 
 **Symbolic methods** produce various algorithms. Many times the data is not in an oval cluster (heterogeneous) or we are seeking for partial clusters. In these cases we may use techniques such as: Density-based clustering and query based algorithms.
 <hr>
@@ -51,7 +50,7 @@ tc <- iris[5] # remove target cluster
 kmeans(sets,centers = k) # run algorithm for k number of clusters
 ```
 
-However, we are looking for the optimal number of clusters, so we will explore a bit. To optimize, we will calculate their F1 scores for each value of k. If you're curious about what an F1 score, precision, and recall are click [here](https://blog.exsilio.com/all/accuracy-precision-recall-f1-score-interpretation-of-performance-measures/). Unfortunately, calculating these scores are not embedded, so we will need to create our own function. If you can think of a better way, please let me know!
+However, we are looking for the optimal number of clusters, so we will explore a bit. To optimize, we will calculate their F1 scores for each value of k. If you're curious about what an F1 score, precision, and recall are click [here](https://web.archive.org/web/20221004044414/https://blog.exsilio.com/all/accuracy-precision-recall-f1-score-interpretation-of-performance-measures/). Unfortunately, calculating these scores are not embedded, so we will need to create our own function. If you can think of a better way, please let me know!
 
 ```r
 # check clusters for centers 2, 3, 4, 5, 7, 9, 11
@@ -167,7 +166,7 @@ hullplot(sets, iris.models[[2]], main = "k-means") # graphical representation of
 # fviz_cluster(iris.models[[2]], data=sets,geom='point')
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/one.png)
+![K-means clustering of the iris data into three clusters, drawn with convex hulls](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/one.png)
 
 I'm not going to show how close we were to the original dataset, however this method probably fits the best out of the 3 other algorithms.
 
@@ -186,7 +185,7 @@ rect.hclust(fit,k=3) # we see 3 or 4 clusters in this dendogram
 clusterCut <- cutree(fit, 3)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/two.png)
+![Dendrogram from hierarchical clustering with complete linkage, with three clusters outlined in red](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/two.png)
 
 Looking at the display, The optimal threshold will be around 3 or 4 clusters. This is because the clusters are tightly bound until the number of clusters get to 4. However, because there is a slight jump from 3 to 4, we can reasonably conclude 3. In principle, we would do this by computing some quality measure, but for simplicity, we can just eyeball here. This case is not too difficult.
 
@@ -198,7 +197,7 @@ ggplot(iris, aes(Petal.Length, Petal.Width, color = iris$Species)) +
   scale_color_manual(values = c('black', 'red', 'green'))
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/three.png)
+![Scatterplot of iris petal length and width colored by hierarchical cluster compared with the true species](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/three.png)
 
 It looks a bit more mixed with some heiarchial divides (mostly in virginica and versicolor), which suggest some close relationships.
 
@@ -225,7 +224,7 @@ which.max(db.fmez) # maximum F score given by epsilon of 1 to 1.6
 factoextra::fviz_cluster(dbscans[[2]], data=sets,geom='point')
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/four.png)
+![DBSCAN clustering of the iris data plotted on the first two principal components](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/clustereval/four.png)
 
 Here, we notice the downfall of dbscan for simple clustering. We notice that our accuracy decreases with values past 1.6 However, even with epsilon of 1, we only get 2 clusters.
 

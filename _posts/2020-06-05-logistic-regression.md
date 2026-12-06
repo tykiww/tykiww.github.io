@@ -2,7 +2,6 @@
 layout: post
 title:  "Logistic Regression Interpretation"
 image: "http://res.cloudinary.com/dyd911kmh/image/upload/f_auto,q_auto:best/v1534281070/linear_vs_logistic_regression_edxw03.png"
-# date:   2019-09-05
 excerpt: "Breaking down the Logistic Equation"
 project: true
 ---
@@ -15,7 +14,7 @@ Now there are many ways to answer this question. We could visualize and see if t
 
 ### Logistic vs OLS?
 
-![](http://globalgeeknews.com/wp-content/uploads/2011/09/1-to-10-Binary-Humor.png)
+![Comic: On a scale of 1 to 10, how likely is it that this question is using binary? Whats a 4?](http://globalgeeknews.com/wp-content/uploads/2011/09/1-to-10-Binary-Humor.png)
 
 Logistic Regression, the counterpart to OLS regression, is a powerful binary classification technique classically applied by many. Instead of looking to understand our y value on a continuous scale, we want to understand the probability of y occurring (1 for yes, 0 for no).
 
@@ -40,7 +39,7 @@ $$
 
 Odds are just an odd way to look at probabilities (direct shot at my British friends).
 
-![](http://res.cloudinary.com/dyd911kmh/image/upload/f_auto,q_auto:best/v1534281070/linear_vs_logistic_regression_edxw03.png)
+![Side-by-side plots of a straight line fit to 0 and 1 outcomes and a logistic S-shaped curve](http://res.cloudinary.com/dyd911kmh/image/upload/f_auto,q_auto:best/v1534281070/linear_vs_logistic_regression_edxw03.png)
 
 *Image from datacamp.com.*
 
@@ -52,7 +51,7 @@ There is more to a logistic regression (e.g. using maximum likelihood vs OLS to 
 
 ### Data Read In
 
-Data comes from my repository and can be read in [here](https://raw.githubusercontent.com/tykiww/projectpage/master/datasets/EEG/).
+Data comes from my repository and can be read in [here](https://github.com/tykiww/projectpage/tree/master/datasets/EEG).
 
 ```r
 library(tidyverse, verbose = FALSE)

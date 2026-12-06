@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ site.locale | replace: '_', '-' }}">
+  {% include head.html %}
+  <body>
+    {% include menu-toggle.html blur=".footer, .entries, .cards, .site-header" accent=true %}
+    <div class="menu-button">
+      <i class="fa fa-bars" aria-hidden="true"></i>
+    </div>
+    <div class="mobile-menu">
+      {% include nav-home.html %}
+    </div>
+    <div class="site-header">
+      <div class="container">
+        <a class="header-title" href="{{ site.url }}/">{{ site.title }}</a>
+
+        <div class="desktop-nav">
+          {% include nav.html %}
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      {{ content }}
+    </div>
+    {% include footer.html %}
+  </body>
+</html>

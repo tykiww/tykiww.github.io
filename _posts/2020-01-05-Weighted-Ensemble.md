@@ -2,14 +2,13 @@
 layout: post
 title:  "Weighted Ensemble Analysis"
 image: "https://www.straitstimes.com/sites/default/files/articles/2017/09/29/st_20170929_29toon_34537752.jpg"
-# date:   2019-09-05
 excerpt: "Bike Sharing Predictions"
 project: true
 ---
 
 Let's say you own a bike-sharing company and you've gathered a whole bunch of data that you don't know what to do with. Your main goal is to be able to predict how many riders you will have at any given point of the day. Using this information, we are hoping to establish full-time equivalent benchmarks of good and bad performance.
 
-![](https://www.straitstimes.com/sites/default/files/articles/2017/09/29/st_20170929_29toon_34537752.jpg)
+![Two-panel cartoon: scattered bikes for bike-sharing now, and a street clogged with electric car-sharing cars come December](https://www.straitstimes.com/sites/default/files/articles/2017/09/29/st_20170929_29toon_34537752.jpg)
 
 While this problem may be easily solved with any type of regression, we will be hoping to improve our performance using an ensemble weighted-average approach.
 
@@ -172,7 +171,7 @@ tests <- as_tibble(cbind(tests,"Predicted"= testspred))
 tail(tests)[10:14]
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/ENSEMBLE/wgt_av1.png)
+![Table of the last six test rows with temperature, humidity, wind speed, total users and the predicted number of riders](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/ENSEMBLE/wgt_av1.png)
 
 I just chose the tail test estimates just so you can see how close we can get with our estimates. We aren't spot on, but we are close. 
 

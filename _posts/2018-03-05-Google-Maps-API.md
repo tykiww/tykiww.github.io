@@ -1,8 +1,7 @@
 ---
 layout: post
 title:  "Let's use some Google Maps"
-image: "https://tykiww.github.io/assets/googmap/1.png"
-# date:   2018-03-05
+image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/1.png"
 excerpt: "Google Maps API in R"
 project: true
 ---
@@ -14,7 +13,7 @@ I was never a big fan of coding before I started studying statistics. I just avo
 
 Let's take a look at the object we're after.
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/1.png)
+![Google satellite map of Japan with green markers on several cities](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/1.png)
 
 
 This was created as a fun side project while packing up an summary report for one of my managers. I can't give too much detail other than how it locates a specific industry of clients that we service currently. As you can see, it is hosted locally on my disk, so it isn't very transferrable just like the plotly dashboards I created in the past (I'll hopefully get to raking out a solution for this someday).
@@ -32,18 +31,18 @@ We'll first begin by Accessing the Google API Service, then we'll get to downloa
 
 Make a quick trip to this link [here](https://console.developers.google.com/flows/enableapi?apiid=maps_backend,static_maps_backend,geocoding_backend,directions_backend,distance_matrix_backend,elevation_backend,roads,street_view_image_backend,maps_embed_backend,places_backend,geolocation,timezone_backend,maps_android_backend,maps_ios_backend,placesandroid,placesios&keyType=CLIENT_SIDE&reusekey=true). Notice that this link won't work without already being logged in with a google account. Please make sure to do this beforehand. 
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/2.png)
+![Google APIs console page asking the user to select or create a project to register an application](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/2.png)
 
 Click the continue button under the dropdown menu "Create a Project". It will take a while to load, but you'll see this screen:
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/3.png)
+![Google APIs credentials page listing a newly created API key](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/3.png)
 
 Type whatever name you like, but make sure to specify "HTTP referrers" as one of the application restricters. Include afterwards (localhost:*) to be one of the request locations so you won't get blocked when running this in your console. 
 
 Afterwards, make sure to copy your key and leave it somewhere so you can remember. I'll just store it here as a vector. You'll need this key for any google project you'll be focused on!
 
 ```r
-key <- "AIzaSyByzQkHPZtdoCRRBxAeQL48hsZJLz8cPLs"
+key <- "YOUR_GOOGLE_API_KEY"
 ```
 
 The great thing about accessing the Google API service is how you not only have the maps service, but a plethora of other utilities: translate, adsense, shopping, and other API tools that Google allows for the public.
@@ -52,7 +51,7 @@ I personally use the translate API pretty often in this workplace. Usually it's 
 
 Now that we have our key, let's get started!
 
-Data comes from [AggData](https://www.aggdata.com/public_libraries) and displays locations for all US public libraries with variables such as: Name, address, phone number, and latitude/longditude.
+Data comes from [AggData](https://web.archive.org/web/20230208235704/https://www.aggdata.com/public_libraries) and displays locations for all US public libraries with variables such as: Name, address, phone number, and latitude/longditude.
 
 The only package we'll really need is the `plotGoogleMaps` package. This allows for the recognition of our API authentication and access to the google maps dashboard. For convenience purposes, I've also installed the tidyverse packages. 
 
@@ -70,7 +69,7 @@ glimpse(libs)
 
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/4.png)
+![R glimpse output of the public libraries dataset, with 26,526 observations of 12 variables](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/4.png)
 
 It seems like we have some good information giving us the location, location type, position, and state. Let's filter out some of these variables.
 
@@ -96,7 +95,7 @@ table(sub$State) %>% as.vector %>% hist
 table(sub$State) %>% as.vector %>% summary
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/5.png)
+![Histogram of the number of bookmobiles per state, skewed right with most states below 20](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/5.png)
 
     ## Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
     ##  1.0     3.0     8.0    12.7    17.5    74.0 
@@ -131,7 +130,7 @@ apikey <- paste(api,key,sep = "") # combine key and site location.
 b <- plotGoogleMaps(lonlat, api = apikey)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/6.png)
+![Google satellite map of the United States covered with green markers for library locations](https://raw.githubusercontent.com/tykiww/imgbucket/master/assets/googmap/6.png)
 
 This is actually pretty comical as it doesn't really explain anything, but it is a rather useful tool in getting a good snapshot view of what you're looking for. It seems like the most populated locations are in Kentucky, California, Ohio, and South Carolina. They seem to be the most dense and closely packed. Now your manager is happy and you are good to go (:.
 

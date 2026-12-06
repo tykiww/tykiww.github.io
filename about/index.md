@@ -1,5 +1,10 @@
+---
+layout: page
+title: Bio
+excerpt: "Applied research, computational science, and enterprise strategy for healthcare workforce analytics"
+---
 
-![Caption: Happiness](https://raw.githubusercontent.com/tykiww/Images/master/family/goblin_valley.png)
+![Illustration of two people standing together among the sandstone hoodoos of Goblin Valley, Utah](https://raw.githubusercontent.com/tykiww/Images/master/family/goblin_valley.png)
 
 I work at the intersection of **applied research, computational science, and enterprise strategy**, translating innovations into practical systems that solve complex organizational problems.
 

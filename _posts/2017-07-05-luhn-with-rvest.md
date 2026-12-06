@@ -2,7 +2,6 @@
 layout: post
 title:  "Rvest & The Luhn Algorithm"
 image: "https://www.streetinsider.com/images/news2/139/13920358/LYNXNPEE271FK.jpg"
-# date:   2017-07-05
 excerpt: "Creating credit card numbers in R"
 project: true
 ---
@@ -11,7 +10,7 @@ Webscraping with `Rvest` and investigating mod 10.
 
 So, I have this McDonalds app. Really convenient, especially for any hungry college student looking for ways to save money. Yet, there's a problem with my card. It just doesn't register with the app. How disappointing! Usually they have those 1 dollar deals to get any sandwich. That's my favorite one (This is in no way a paid add, I'm just always ready for some cheap food 笑).
 
-![](https://www.streetinsider.com/images/news2/139/13920358/LYNXNPEE271FK.jpg)
+![McDonald's golden arches sign against a blue sky](https://www.streetinsider.com/images/news2/139/13920358/LYNXNPEE271FK.jpg)
 
 Upon being frustrated at how my card didn't work, I tried to troubleshoot this problem on the internet. Unfortunately, I couldn't find any solutions, but I ended up finding something even more interesting. This was the mod 10 (modulus 10) or Luhn algorithm. This is an algorithm that is heavily used to generate credit card numbers and ID numbers. I guess it isn't safe to generate passwords because if someone found out every value except the last number of my card, I'd be screwed.
 
@@ -46,21 +45,21 @@ library(rvest)
 
 The only place I could find useful information about typical credit network values was on [wikipedia](https://en.wikipedia.org/wiki/Payment_card_number#Major_Industry_Identifier_.28MII.29). The table I want to retrieve looks like this. 
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/luhn/luhn1.png)
+![Wikipedia table of payment card number prefixes, listing issuing network, IIN ranges, active status, length and validation](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/luhn/luhn1.png)
 
 Before we read anything in, let's grab the xpath from our inspect element of the table. Right click on your chrome or firefox window on the page and select "inspect". This will pull up a sidebar that shows us the html, css, and other properties in the window.  
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/luhn/luhn2.png)
+![The same Wikipedia table with the browser's right-click menu open and Inspect highlighted](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/luhn/luhn2.png)
 
 From there, start clicking on the html elements that highlight the specific portions of the page. If you do it well, it will narrow down so you only have the table showing up.
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/luhn/luhn3.png)
+![Chrome developer tools highlighting the table element in the page's HTML](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/luhn/luhn3.png)
 
 Once you get to the portion that highlights the desired table (usually in between the section that specifies "<table...), just right click and copy the xtable value! This will make sure exact table you are searching for. 
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/luhn/luhn4.png)
+![Developer tools context menu on the table element with the copy XPath option highlighted](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/luhn/luhn4.png)
 
-Interesting huh? I guess we can apply this in many other situations where we are scanning and grabbing lots of information from many pages. It's also possible to search multiple volumes of values on google from rvest and compile data from multiple sources not on one page. This will be shown on a [future](https://tykiww.github.io/2018-04-05-Selenium-Scraping/) post using `rselenium`.
+Interesting huh? I guess we can apply this in many other situations where we are scanning and grabbing lots of information from many pages. It's also possible to search multiple volumes of values on google from rvest and compile data from multiple sources not on one page. This will be shown on a [future](/Selenium-Scraping/) post using `rselenium`.
 
 Now that we have that out of the way, let's use the information we need to scrape the table.
 
@@ -83,7 +82,7 @@ credit <- credit[[1]] # first list element.
 head(credit)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/luhn/luhn5.png)
+![R output of the scraped table showing the first six rows: issuing network, IIN ranges, active, length and validation](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/luhn/luhn5.png)
 
 Now I'll just clean up the information really quick. This one shouldn't be too difficult.
 
@@ -256,7 +255,7 @@ mod10(network = "Visa")
     ## [1] "391215822812658"  # mod10(x = 14)
     ## [1] "4727059036057"    # mod10(network = "Visa")
 
-The first item is a luhn algorithm of length 14, could be any credit card number. The second element is the specified visa credit card number. Pass the second string through [here](http://www.validcreditcardnumber.com/) to confirm.
+The first item is a luhn algorithm of length 14, could be any credit card number. The second element is the specified visa credit card number. Pass the second string through [here](https://web.archive.org/web/20251118103209/https://www.validcreditcardnumber.com/) to confirm.
 
 There is definitely more information that missing besides these rules to generate a fake credit card number, but that should be enough. It seems like an effective technique to process unique identification numbers for your company or even 'fake' credit card numbers. Odds are, someone has those values, so maybe you should be careful. 
 

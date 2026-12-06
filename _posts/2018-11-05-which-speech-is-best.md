@@ -1,15 +1,14 @@
 ---
 layout: post
 title:  "Which Speech is the Best?"
-image: "https://tykiww.github.io/img/lasso/two.png"
-# date:   2018-11-05
+image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/lasso/two.png"
 excerpt: "TED talks Lasso Regression in R"
 project: true
 ---
 
 This may seem a little cynical..
 
-![](https://i.imgur.com/GfGA2u6.png)
+![Comic titled TED: Talks for Billionaires, parodying TED talks](https://i.imgur.com/GfGA2u6.png)
 
 
 Ted talks are so popular, "TED.com currently have over 2,500+ talks, with addition every single day. tedx - YouTube channel, there are currently a little over 100,000 videos with 9.3M subscribers" (TED.com). It's surreal how demanded these "motivational" speakers are. 
@@ -46,7 +45,7 @@ glimpse(ted)
     ## $ name               <chr> "Ken Robinson: Do schools kill creativity?", "Al Gore: Averting the climate crisis...
     ## ...
 
-Not bad on size. For us to figure out which explanatory variables will predict well, we will probably need to use some robust nonlinear regression. However, with this <i>p</i> of columns, we will definitely need to do some feature selection. In the past, we ran a [stepwise regresssion](https://tykiww.github.io/2017-12-05-Stepwise-CVD/). However, this time we can use a continuous method: LASSO.
+Not bad on size. For us to figure out which explanatory variables will predict well, we will probably need to use some robust nonlinear regression. However, with this <i>p</i> of columns, we will definitely need to do some feature selection. In the past, we ran a [stepwise regresssion](/Stepwise-CVD/). However, this time we can use a continuous method: LASSO.
 
 Lasso is an acronym for Least Absolute Shrinkage and Selection Operator. Mathematically, Lasso is a regularization model that penalizes the number of features in a model in order to only keep the most important features. 
 
@@ -121,7 +120,7 @@ a <- data.frame("lambda" = possible_lambdas, "rpmse" = lambda_rpmses) %>%
 ggplotly(a)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/lasso/one.png)
+![Scatterplot of cross-validated error for each candidate lambda, with the minimum near 160](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/lasso/one.png)
 
 We notice here that the best lambda value is 160, minimizing our error at the optimal rate. We'll stick that back in and view our most important coefficients.
 
@@ -139,7 +138,7 @@ With a lambda of 160 (log lambda of 5.075), here is what our variable trace char
 plot(cv.glmnet(x,y)$glmnet.fit,"lambda",label = TRUE)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/lasso/two.png)
+![Variable trace plot of lasso coefficients shrinking toward zero as log lambda increases](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/lasso/two.png)
 
 It is keeping many of the variables with only lambda of 200. However, we will see which ones go to 0 fastest.
 

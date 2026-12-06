@@ -1,9 +1,8 @@
-source 'http://rubygems.org'
+source 'https://rubygems.org'
 
-gem 'github-pages'
-gem 'rouge'
-gem 'jekyll'
-gem 'jekyll-mentions'
-gem 'jekyll-feed'
-gem 'jekyll-sitemap'
-gem 'jekyll-gist'
+# github-pages pins Jekyll and every supported plugin to the versions
+# GitHub Pages itself uses, so local builds match production.
+gem 'github-pages', group: :jekyll_plugins
+
+# Needed by `jekyll serve` on Ruby 3+.
+gem 'webrick'

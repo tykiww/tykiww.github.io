@@ -1,7 +1,5 @@
 ---
 layout: project
 title: Project Highlights
-excerpt: "A List of Projects (Optimized for mobile only)"
+excerpt: "Selected analytics and data science projects"
 ---
-
-Optimized currently for mobile only (Sorry!)

@@ -2,7 +2,6 @@
 layout: post
 title:  "Playing with Regression Predictions"
 image: "https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mlr_predict/one.png"
-# date:   2019-09-05
 excerpt: "Intuitive Regression"
 project: true
 ---
@@ -12,7 +11,7 @@ The power of Regression predictions: How do you take into account multiple predi
 
 Many times, people think that prediction in regression is solely used for guessing the future outcomes given a test dataset. However, this is farther from the truth. By the way, why are psychic mediums with a crystal ball always depicted as a woman? 
 
-![](https://bizcomics.club/wp-content/uploads/06142017_Psychic.jpg)
+![Cartoon of businesspeople at a table with a fortune-teller and crystal ball: We brought her to help with our sales predictions](https://bizcomics.club/wp-content/uploads/06142017_Psychic.jpg)
 
 Really quick, let's decompose what a regression algorithm is trying to tell us. 
 
@@ -162,7 +161,7 @@ barplot(sumob/typical, col = c("forest green"))
     ## Contribution        8.24     -13.92 1216.33  -234.97      595.17
     ## Percent             0.52      -0.89   77.43   -14.96       37.89
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mlr_predict/one.png) 
+![Bar chart of regression coefficients, with salary the largest, location far next, and children negative](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/mlr_predict/one.png) 
 
 Yes, it seems like Location does play a large part in the total spend. 37%! However, there is a better power play. 77% ($1216) of the amount spent contributes to majority of that 1570 dollars *EVEN AFTER CONSIDERING A FAR LOCATION*. Now we can readjust by focusing more on the higher income individuals. 
 

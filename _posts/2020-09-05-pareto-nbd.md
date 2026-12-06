@@ -2,7 +2,6 @@
 layout: post
 title:  "A Customer's Lifetime Value"
 image: "https://raw.githubusercontent.com/tykiww/projectpage/master/datasets/pareto_nbd/heter.png"
-# date:   2019-09-05
 excerpt: "Experimenting with CLV"
 project: true
 ---
@@ -10,16 +9,16 @@ project: true
 
 Although the formula to calculate lifetime value is simple, there are still a variety of methods to estimate each parameter associated with it.
 
-![](https://d35fo82fjcw0y8.cloudfront.net/2018/08/30131556/calculation-for-customer-lifetime-value.jpg)
+![Diagram of the formulas: lifetime value is average value of sale times number of transactions times retention time, and customer lifetime value is lifetime value times profit margin](https://web.archive.org/web/20220903075324im_/https://d35fo82fjcw0y8.cloudfront.net/2018/08/30131556/calculation-for-customer-lifetime-value.jpg)
 
 The simplest method is to average all the calculations and dump the results. However, oftentimes this leads to poor assumptions. 
 For example, how do you know that your buyers will continue as expected? We are making no distributional assumptions that a particular customer actually perform on the 'average' grain.
 
 Enter the Pareto-Negative Binomial BTYD model. Of course, this model isn't without [flaws](https://fisher.wharton.upenn.edu/wp-content/uploads/2019/06/Thesis_Dimaano.pdf). However, this method has been widely adopted by the biz-analytics world and has become a staple for the analytically inclined in the retail (non-contractual consumer) sector.
 
-The analytical derivation behind the model up to a certain point is pretty easy. It incorporates already-known mixtures. However, when we get into mixing the pareto and negative binomial distributions, it can get more than [trivial](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.597.3165&rep=rep1&type=pdf). However, we won't be going too deep into the theory. We can assume that the kernels of the mixture can be matched and not get too caught up in semantics.
+The analytical derivation behind the model up to a certain point is pretty easy. It incorporates already-known mixtures. However, when we get into mixing the pareto and negative binomial distributions, it can get more than [trivial](https://web.archive.org/web/20200617160816/http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.597.3165&rep=rep1&type=pdf). However, we won't be going too deep into the theory. We can assume that the kernels of the mixture can be matched and not get too caught up in semantics.
 
-Now, here are some general assumptions, paraphrased/taken directly from Fader's paper [above](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.597.3165&rep=rep1&type=pdf) to keep in mind as we dive into the code. I'll omit the probability density functions and allow you to go deeper by yourself if you would like.
+Now, here are some general assumptions, paraphrased/taken directly from Fader's paper [above](https://web.archive.org/web/20200617160816/http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.597.3165&rep=rep1&type=pdf) to keep in mind as we dive into the code. I'll omit the probability density functions and allow you to go deeper by yourself if you would like.
 
 <hr>
 
@@ -236,7 +235,7 @@ par(mfrow = c(1,1))
 rm(xlim,trans_rate,churn_rate)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/projectpage/master/datasets/pareto_nbd/heter.png)
+![Gamma density curves of customers' purchase rates and churn rates, showing how much behavior varies between customers](https://raw.githubusercontent.com/tykiww/projectpage/master/datasets/pareto_nbd/heter.png)
 
 Also, if you were curious on finding the average value of transaction and churn rates, you can just divide the shape by the rate (parameter1/parameter2).
 

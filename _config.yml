@@ -1,5 +1,6 @@
 # Site
-title:          Tyki Wada
+title:          Extra Storage
+author:         Tyki W.
 bio:            ''
 description:    "Software Product & Data Science"
 picture:        'assets/img/headshot.png'
@@ -28,12 +29,12 @@ sass:
 # facebook: username
 google:
   #plus: #username
-  analytics: "UA-116220649-1"
   #verify:
   #ad-client:
   #ad-slot:
 #bing-verify:
 github: tykiww
+huggingface: tykiww
 stackoverflow: #123456/username   from a "http://stackoverflow.com/users/123456/username" link
 linkedin: tyki-w
 #xing: username
@@ -50,23 +51,16 @@ linkedin: tyki-w
 #flickr: username
 #codepen: username
 
-# Paginate
-# if you don't need pagination, comment the *paginate* configs below
-# paginate: 5
-# paginate_path: "blog/:num/"
-
-
 # Comments
 # disqus_shortname: tykiww-github-io
 
 
-# Gems
-gems:
+# Plugins
+plugins:
   - jekyll-mentions
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-gist
-  - jekyll-paginate
 
 jekyll-mentions:
     base_url: https://github.com

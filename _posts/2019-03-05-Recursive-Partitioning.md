@@ -10,12 +10,12 @@ project: true
 
 Recursive partitioning is rather intuitive.
 
-![](https://unemamandanslaville.files.wordpress.com/2014/01/arbre-gc3a9nc3a9alogique.jpg)
+![Family tree of the Simpsons characters, branching from Abraham and Mona down to Bart, Lisa and Maggie](https://unemamandanslaville.files.wordpress.com/2014/01/arbre-gc3a9nc3a9alogique.jpg)
 
 
 That is why it has become popular. In some cases, it is favored over other heiarchial methods. The past heiarchial methods begin with individual items and keep close items within a metric. Recursive methods start with a single cluster and divide into groups that have the smallest within cluster distances.
 
-We must remember however, that partitioning and clustering algorithms are similar but different. Clustering deals with unsupervised learning, whereas partitioning needs labels in the data. You can view my last post on clustering [here](https://tykiww.github.io/future_posts/Comparing-Clustering-Methods.nb.html).
+We must remember however, that partitioning and clustering algorithms are similar but different. Clustering deals with unsupervised learning, whereas partitioning needs labels in the data. You can view my last post on clustering [here](/Comparing-Clustering-Methods/).
 
 
 <hr>
@@ -67,7 +67,7 @@ We must specify class here as every column is made up of factors. Other than tha
 rpart.plot(train.fit, extra = 104, trace = 1) # specify 104 for multiple classes..
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/rpart1/one.png)
+![Full-size classification tree for the car evaluation data, too small to read](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/rpart1/one.png)
 
 
 Unfortunately, it's really small. Even after tweaking the plot `cex` and limits, we notice how the graphics are insufficient. Hopefully, this feature will be added on in the future.
@@ -78,7 +78,7 @@ Alternatively, if we're not looking for something too rigorous, we have this.
 prp(fit,extra = 104)
 ```
 
-![](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/rpart1/two.png)
+![Simplified decision tree for the car evaluation data, splitting first on number of persons, then safety and price](https://raw.githubusercontent.com/tykiww/imgbucket/master/img/rpart1/two.png)
 
 We notice how intuitive this diagram is. Most people look for 4 person seats with high to medium safety. Depending on the price, we would naturally seek to optimize the maintenance and luggage space. It is also interesting to note the heiarchy of importance as seats, safety, and price are amongst the highest nodes. We also notice how some of these parameters are recursive as safety, price, and maintenance appears in multiple locations from top to bottom.
 
@@ -92,8 +92,8 @@ rmse <- sqrt(mean((rpart_test_pred-test.dat$acceptable)^2)) # this will give us 
 
 ```
 
-For classification, we should be looking at precision, accuracy, and F1 scores. The higher the better. However, we will not be going through too much model evaluation because this dataset is small and intuitive. Model evaluation will be necessary when moving away from recursive partitioning and into more complex decision trees. If you're interested in class-based classification metrics, take a look at the [clustering algorithms](https://tykiww.github.io/future_posts/Comparing-Clustering-Methods.nb.html) post specified at the beginning.
+For classification, we should be looking at precision, accuracy, and F1 scores. The higher the better. However, we will not be going through too much model evaluation because this dataset is small and intuitive. Model evaluation will be necessary when moving away from recursive partitioning and into more complex decision trees. If you're interested in class-based classification metrics, take a look at the [clustering algorithms](/Comparing-Clustering-Methods/) post specified at the beginning.
 
 <hr>
 
-If you are interested, some other "tree"-based algorithms ( [random forest](https://tykiww.github.io/2017-04-05-rf-model/) and [phylogenetic trees](https://tykiww.github.io/2017-05-05-phylogenetic-trees/)) they are all in the [archive](https://tykiww.github.io/archive).
+If you are interested, some other "tree"-based algorithms ( [random forest](/rf-model/) and phylogenetic trees) they are all in the [archive](/blog/).
