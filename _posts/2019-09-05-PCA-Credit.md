@@ -25,7 +25,7 @@ Dimension Reduction is a technique necessary to have for almost any high-dimensi
   - PCA is sensitive to outliers and should be removed
   - Assumes the presence of relatedness between the variables
   
-Let's do some PCA using some credit info on ethnicities (just for fun, I didn't create this set). *What ethnicity would I be given a certain set of characteristics?*
+Let's walk through PCA using the classic ISLR Credit dataset to reduce dimensionality across financial and demographic predictors.
 
 ```r
 library(tidyverse)
