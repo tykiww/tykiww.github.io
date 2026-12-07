@@ -193,7 +193,7 @@ A pale circle that is the whole navigation item: an icon, a name and a short not
 
 ### Spokes and Orbit Rings
 Thin SVG linework drawn by `hub.js` behind the circles.
-- **Spokes:** 2px, round caps, Blush at 50%. On entrance each spoke draws outward from the portrait (stroke-dashoffset over 0.95s, ease-out), in step with its facet. After a resize they redraw instantly with no entrance.
+- **Spokes:** 2px, round caps, Blush at 50%. On entrance each spoke draws outward from the portrait (stroke-dashoffset over 0.95s, ease-out), in step with its facet. During a resize the circles and spokes follow the window frame by frame with their transitions off, drawn from the same centre, so a spoke never comes loose from its circle.
 - **Orbit rings:** three dotted circles, Blush at 17%, fading in over 1.2s after a 0.6s delay. They are decoration only and carry no meaning or labels.
 
 ### Entrance (signature)
