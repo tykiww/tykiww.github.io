@@ -93,37 +93,47 @@
       n.li.style.setProperty('--y', n.y.toFixed(1) + 'px');
     });
 
-    draw(w, h, nodes, Math.max(rx, ry));
+    draw(nodes, Math.max(rx, ry));
   }
 
-  function draw(w, h, nodes, reach) {
-    var cx = w / 2, cy = h / 2;
-    lines.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    while (lines.firstChild) lines.removeChild(lines.firstChild);
+  // The spokes and rings are drawn around the stage's centre, in the same
+  // frame the circles are placed in, so a resize can never pull them apart.
+  // They are made once and moved on every placement.
+  var RINGS = [0.42, 0.72, 1.02];
+  var rings = [], spokes = [];
 
-    [0.42, 0.72, 1.02].forEach(function (f) {
-      var ring = document.createElementNS(svgNS, 'circle');
-      ring.setAttribute('class', 'hub-ring');
-      ring.setAttribute('cx', cx);
-      ring.setAttribute('cy', cy);
-      ring.setAttribute('r', (reach * f).toFixed(1));
-      lines.appendChild(ring);
+  function draw(nodes, reach) {
+    if (!rings.length) {
+      RINGS.forEach(function () {
+        var ring = document.createElementNS(svgNS, 'circle');
+        ring.setAttribute('class', 'hub-ring');
+        lines.appendChild(ring);
+        rings.push(ring);
+      });
+      nodes.forEach(function (n) {
+        var line = document.createElementNS(svgNS, 'line');
+        line.setAttribute('class', 'hub-spoke');
+        line.setAttribute('x1', 0);
+        line.setAttribute('y1', 0);
+        line.style.setProperty('--i', n.i);
+        n.li.hubLine = line;
+        lines.appendChild(line);
+        spokes.push(line);
+      });
+    }
+
+    rings.forEach(function (ring, k) {
+      ring.setAttribute('r', (reach * RINGS[k]).toFixed(1));
     });
 
     nodes.forEach(function (n) {
-      var line = document.createElementNS(svgNS, 'line');
-      var len = Math.sqrt(n.x * n.x + n.y * n.y);
-      line.setAttribute('class', 'hub-spoke');
-      line.setAttribute('x1', cx);
-      line.setAttribute('y1', cy);
-      line.setAttribute('x2', (cx + n.x).toFixed(1));
-      line.setAttribute('y2', (cy + n.y).toFixed(1));
-      line.style.setProperty('--i', n.i);
-      line.style.strokeDasharray = len.toFixed(1);
-      line.style.strokeDashoffset = len.toFixed(1);
-      n.line = line;
-      n.li.hubLine = line;
-      lines.appendChild(line);
+      var line = spokes[n.i];
+      var len = Math.sqrt(n.x * n.x + n.y * n.y).toFixed(1);
+      line.setAttribute('x2', n.x.toFixed(1));
+      line.setAttribute('y2', n.y.toFixed(1));
+      // one dash the length of the spoke, drawn in by the entrance
+      line.style.strokeDasharray = len;
+      line.style.strokeDashoffset = len;
     });
   }
 
@@ -195,20 +205,15 @@
     requestAnimationFrame(function () { stage.classList.add('is-in'); });
   });
 
-  var resizeTimer;
+  // Follow a resize frame by frame. While it lasts the circles and spokes
+  // move without their transitions, so nothing trails behind.
+  var frame = 0, settle = 0;
   window.addEventListener('resize', function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () {
-      place();
-      wire_lines_visible();
-    }, 150);
+    stage.classList.add('is-resizing');
+    clearTimeout(settle);
+    settle = setTimeout(function () { stage.classList.remove('is-resizing'); }, 250);
+    if (!frame) {
+      frame = requestAnimationFrame(function () { frame = 0; place(); });
+    }
   });
-
-  // after a resize the spokes are redrawn; show them at once (no entrance)
-  function wire_lines_visible() {
-    Array.prototype.forEach.call(lines.querySelectorAll('.hub-spoke'), function (l) {
-      l.style.transition = 'none';
-      l.style.strokeDashoffset = '0';
-    });
-  }
 })();

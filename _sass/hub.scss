@@ -242,12 +242,16 @@ $hub-out: cubic-bezier(.16, 1, .3, 1);
   display: block;
   padding: 0;
 
+  // a 2px canvas pinned to the stage's centre (viewBox -1 -1 2 2), so its
+  // origin is the portrait's centre and one unit is one pixel at any size
   .hub-lines {
     display: block;
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    left: 50%;
+    top: 50%;
+    width: 2px;
+    height: 2px;
+    margin: -1px 0 0 -1px;
     overflow: visible;
   }
 
@@ -298,6 +302,14 @@ $hub-out: cubic-bezier(.16, 1, .3, 1);
   stroke-dasharray: 2 8;
   opacity: 0;
   transition: opacity 1.2s ease-out .6s;
+}
+
+// while the window is being resized, everything moves together at once
+.hub-stage.is-resizing {
+  .facet,
+  .hub-spoke {
+    transition: none;
+  }
 }
 
 .hub-stage.is-in {
