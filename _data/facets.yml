@@ -20,8 +20,7 @@
   note: LinkedIn
   url: https://www.linkedin.com/in/tyki-w
   icon: linkedin
-  size: 3
-  lead: true
+  size: 2
 
 - name: AI
   note: Hugging Face
@@ -39,7 +38,8 @@
   note: Backing nurses
   url: https://workforce-iq.com
   icon: workforceiq
-  size: 2
+  size: 3
+  lead: true
 
 - name: Featured
   note: Articles & videos

@@ -164,7 +164,7 @@ The world is flat. There are no drop shadows, no blur and no gradients. The only
 ### Named Rules
 **The Rings-Not-Shadows Rule.** Depth is a concentric ring with zero offset and zero blur. An offset or blurred shadow does not belong in this world.
 
-**The One Lead Rule.** At most one facet carries `lead: true` and the second ring. Today that is Career, the one next step (LinkedIn). Two leads would mean no lead.
+**The One Lead Rule.** At most one facet carries `lead: true` and the second ring. Today that is WorkforceIQ, Tyki's company and the most important thing on the page; it is also the one large circle. Two leads would mean no lead.
 
 ## Shapes
 
@@ -193,7 +193,7 @@ A pale circle that is the whole navigation item: an icon, a name and a short not
 
 ### Spokes and Orbit Rings
 Thin SVG linework drawn by `hub.js` behind the circles.
-- **Spokes:** 2px, round caps, Blush at 50%. On entrance each spoke draws outward from the portrait (stroke-dashoffset over 0.95s, ease-out), in step with its facet. After a resize they redraw instantly with no entrance.
+- **Spokes:** 2px, round caps, Blush at 50%. On entrance each spoke draws outward from the portrait (stroke-dashoffset over 0.95s, ease-out), in step with its facet. During a resize the circles and spokes follow the window frame by frame with their transitions off, drawn from the same centre, so a spoke never comes loose from its circle.
 - **Orbit rings:** three dotted circles, Blush at 17%, fading in over 1.2s after a 0.6s delay. They are decoration only and carry no meaning or labels.
 
 ### Entrance (signature)
@@ -215,7 +215,7 @@ A click becomes a transition. On a plain left click the clicked facet's circle i
 - **Do** keep the ground flat Maroon Wall (#873734) on every hub surface.
 - **Do** add a facet as one entry in `_data/facets.yml` (name, note or `posts`, url, icon, size 1/2/3), placed in the list away from related facets. Let the scatter place it.
 - **Do** keep the scatter deterministic: fixed seed, even spacing with a small nudge, at least 22px between circles and at least 60px of visible spoke.
-- **Do** give exactly one facet `lead: true` (today, Career) and the second ring with it.
+- **Do** give exactly one facet `lead: true` (today, WorkforceIQ) and the second ring with it.
 - **Do** put movement on the inner disc and keep the link's circular hit area still.
 - **Do** keep the no-JS fallback working: the portrait over a plain centred row of circles.
 - **Do** keep the portrait as the Bio link, with its tag, so the Bio needs no circle of its own.
